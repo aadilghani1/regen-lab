@@ -27,13 +27,20 @@ export const loadFindings = (): readonly Finding[] => {
 }
 
 const DOI_PATTERN = /10\.\d{4,9}\/[-._;()/:a-z0-9]+/gi
-const PMID_PATTERN = /\b(?:PMID[:\s]*)?(\d{7,8})\b/g
+const PMID_PATTERN = /\b(?:pmid|pubmed)\s*[:#]?\s*(\d{7,8})\b/gi
+const NARRATIVE_REFERENCE =
+  /\b[A-Z][a-zA-Z-]+\s+(?:et\s+al\.?|and\s+[A-Z][a-zA-Z-]+|&\s*[A-Z][a-zA-Z-]+)[,.]?\s*\(?(?:19|20)\d{2}\)?/g
+const TRAILING_SENTENCE = /\.[A-Z][a-zA-Z]*$/
 const ASSUMPTION_PATTERN = /\bA\d+-[a-z0-9-]+\b/g
 const LOCATOR_PATTERN = /\b(fig(?:ure)?\.?\s*\d|results|discussion|methods|table\s*\d|§)/i
 
 const unique = (values: readonly string[]): readonly string[] => [...new Set(values)]
 
-const normaliseDoi = (value: string): string => value.toLowerCase().replace(/[\s.,;:)\]}>"']+$/, "")
+const normaliseDoi = (value: string): string =>
+  value
+    .replace(/[\s.,;:)\]}>"']+$/, "")
+    .replace(TRAILING_SENTENCE, "")
+    .toLowerCase()
 
 export interface LiteratureNote {
   readonly file: string
@@ -166,9 +173,14 @@ export const citationRegistry = (): readonly KnownCitation[] => {
 
 export const extractCitations = (
   text: string,
-): { readonly dois: readonly string[]; readonly pmids: readonly string[] } => ({
+): {
+  readonly dois: readonly string[]
+  readonly pmids: readonly string[]
+  readonly narrative: readonly string[]
+} => ({
   dois: unique([...text.matchAll(DOI_PATTERN)].map((m) => normaliseDoi(m[0]))),
   pmids: unique([...withoutDois(text).matchAll(PMID_PATTERN)].map((m) => m[1] ?? "")),
+  narrative: unique([...text.matchAll(NARRATIVE_REFERENCE)].map((m) => m[0].trim())),
 })
 
 export interface CitationVerdict {

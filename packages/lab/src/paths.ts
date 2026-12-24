@@ -4,14 +4,17 @@ import { fileURLToPath } from "node:url"
 
 const PACKAGE_NAME = "regen-lab"
 
+const REQUIRED_MARKERS = ["CONSTITUTION.md", "evidence/assumptions.toml", "packages/core"] as const
+
 const isRepositoryRoot = (directory: string): boolean => {
   const manifest = join(directory, "package.json")
   if (!existsSync(manifest)) return false
   try {
-    return JSON.parse(readFileSync(manifest, "utf8")).name === PACKAGE_NAME
+    if (JSON.parse(readFileSync(manifest, "utf8")).name !== PACKAGE_NAME) return false
   } catch {
     return false
   }
+  return REQUIRED_MARKERS.every((marker) => existsSync(join(directory, marker)))
 }
 
 const ancestorsOf = (start: string): readonly string[] => {
@@ -22,21 +25,22 @@ const ancestorsOf = (start: string): readonly string[] => {
   return walk(resolve(start), [])
 }
 
-const findRepositoryRoot = (): string => {
-  const candidates = [
-    ...ancestorsOf(process.cwd()),
-    ...ancestorsOf(dirname(fileURLToPath(import.meta.url))),
-  ]
-  const found = candidates.find(isRepositoryRoot)
-  if (found === undefined) {
-    throw new Error(
-      `cannot locate the ${PACKAGE_NAME} repository root from ${process.cwd()}: run lab commands inside the repository`,
-    )
-  }
-  return found
+const rootFrom = (start: string): string | undefined => ancestorsOf(start).find(isRepositoryRoot)
+
+export const findRepositoryRoot = (sourceDirectory: string, workingDirectory: string): string => {
+  const fromSource = rootFrom(sourceDirectory)
+  if (fromSource !== undefined) return fromSource
+  const fromWorkingDirectory = rootFrom(workingDirectory)
+  if (fromWorkingDirectory !== undefined) return fromWorkingDirectory
+  throw new Error(
+    `cannot locate the ${PACKAGE_NAME} repository from ${sourceDirectory} or ${workingDirectory}: a root must hold package.json named ${PACKAGE_NAME} plus ${REQUIRED_MARKERS.join(", ")}`,
+  )
 }
 
-export const repositoryRoot = findRepositoryRoot()
+export const repositoryRoot = findRepositoryRoot(
+  dirname(fileURLToPath(import.meta.url)),
+  process.cwd(),
+)
 
 export const pathOf = (relative: string): string => join(repositoryRoot, relative)
 

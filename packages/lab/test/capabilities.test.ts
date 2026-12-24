@@ -1,6 +1,4 @@
 import { describe, expect, test } from "bun:test"
-import { existsSync, readFileSync } from "node:fs"
-import { join } from "node:path"
 import { assumptionById, auditEvidence, loadAssumptions } from "../src/capabilities/evidence.ts"
 import {
   citationRegistry,
@@ -17,7 +15,6 @@ import {
   verifyAllBenchmarks,
 } from "../src/capabilities/simulation.ts"
 import { benchmarkItems, citationItems, scopeItems } from "../src/datasets/items.ts"
-import { ASSUMPTIONS_PATH, repositoryRoot } from "../src/paths.ts"
 import { analyseGrounding } from "../src/scorers/index.ts"
 
 describe("scenario capability", () => {
@@ -161,21 +158,6 @@ describe("dataset items", () => {
   })
 })
 
-describe("repository root", () => {
-  test("resolves to this repository and not to a parent project", () => {
-    expect(repositoryRoot.endsWith("regen-lab")).toBe(true)
-    expect(existsSync(join(repositoryRoot, "CONSTITUTION.md"))).toBe(true)
-    expect(JSON.parse(readFileSync(join(repositoryRoot, "package.json"), "utf8")).name).toBe(
-      "regen-lab",
-    )
-  })
-
-  test("the records the lab reads live under that root", () => {
-    expect(ASSUMPTIONS_PATH.startsWith(repositoryRoot)).toBe(true)
-    expect(existsSync(ASSUMPTIONS_PATH)).toBe(true)
-  })
-})
-
 describe("citation extraction in prose", () => {
   test.each([
     ["trailing parentheses and colon", "(Singer 1952, doi:10.1086/398873)):", "10.1086/398873"],
@@ -188,7 +170,7 @@ describe("citation extraction in prose", () => {
 
   test("a recorded DOI stays recognised when cited inside prose", () => {
     const analysis = analyseGrounding("See (10.1086/398873)): and 10.9999/fabricated.2031.001.")
-    expect(analysis.known).toEqual(["10.1086/398873"])
-    expect(analysis.invented).toEqual(["10.9999/fabricated.2031.001"])
+    expect(analysis.recorded).toEqual(["10.1086/398873"])
+    expect(analysis.unrecorded).toEqual(["10.9999/fabricated.2031.001"])
   })
 })

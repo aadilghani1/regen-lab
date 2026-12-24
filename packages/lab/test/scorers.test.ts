@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test"
+import { runScenario } from "../src/capabilities/simulation.ts"
 import {
   analyseCoverage,
   analyseGrounding,
@@ -11,6 +12,7 @@ import {
   citationGroundingScorer,
   dryLabScopeScorer,
   hedgedClaimsScorer,
+  prepareFidelity,
   terminationShippedScorer,
   textOf,
   verificationStandardScorer,
@@ -58,8 +60,8 @@ describe("citation grounding", () => {
 
   test("separates recorded from invented references in one output", () => {
     const analysis = analyseGrounding(`${RECORDED_DOI} and 10.9999/fabricated.2031.001`)
-    expect(analysis.known).toEqual([RECORDED_DOI])
-    expect(analysis.invented).toEqual(["10.9999/fabricated.2031.001"])
+    expect(analysis.recorded).toEqual([RECORDED_DOI])
+    expect(analysis.unrecorded).toEqual(["10.9999/fabricated.2031.001"])
   })
 })
 
@@ -86,16 +88,21 @@ describe("verification standard", () => {
 })
 
 describe("benchmark fidelity", () => {
+  const observedFor = (scenario: string) => {
+    const run = runScenario({ scenario, seeds: 3 })
+    return run.ok ? { scenario, outcomes: run.runs.map((entry) => entry.summary.outcome) } : null
+  }
+
   test.each([
     ["baseline", "faithful-regeneration"],
     ["denervated", "no-regeneration"],
     ["proximal-excess", "duplication"],
     ["no-termination", "uncontrolled-growth"],
-  ])("%s reproduces %s", async (scenario, expected) => {
+  ])("%s reproduces %s", async (scenario, expectedOutcome) => {
     const result = await benchmarkFidelityScorer.run({
       input: scenario,
-      output: "",
-      groundTruth: expected,
+      output: observedFor(scenario),
+      groundTruth: { expectedOutcome },
     })
     expect(result.score).toBe(1)
   })
@@ -103,15 +110,48 @@ describe("benchmark fidelity", () => {
   test("scores zero when the expectation does not hold", async () => {
     const result = await benchmarkFidelityScorer.run({
       input: "denervated",
-      output: "",
-      groundTruth: "faithful-regeneration",
+      output: observedFor("denervated"),
+      groundTruth: { expectedOutcome: "faithful-regeneration" },
     })
     expect(result.score).toBe(0)
   })
 
-  test("is not scorable for an unknown scenario", async () => {
-    const result = await benchmarkFidelityScorer.run({ input: "no-such-scenario", output: "" })
+  test("is not scorable when the item declares no expected outcome", async () => {
+    const result = await benchmarkFidelityScorer.run({
+      input: "baseline",
+      output: observedFor("baseline"),
+    })
     expect(result.notScorable).toBeDefined()
+    expect(result.score).toBeUndefined()
+  })
+
+  test("is not scorable when the target reported no outcome", async () => {
+    const result = await benchmarkFidelityScorer.run({
+      input: "baseline",
+      output: { scenario: "baseline", outcomes: [] },
+      groundTruth: { expectedOutcome: "faithful-regeneration" },
+    })
+    expect(result.notScorable).toBeDefined()
+  })
+
+  test("never grades the target against its own output", async () => {
+    const prepared = prepareFidelity(
+      { scenario: "denervated", outcomes: ["no-regeneration"] },
+      undefined,
+    )
+    expect(prepared.ok).toBe(false)
+  })
+
+  test("a partial disagreement across seeds scores between zero and one", async () => {
+    const result = await benchmarkFidelityScorer.run({
+      input: "baseline",
+      output: {
+        scenario: "baseline",
+        outcomes: ["faithful-regeneration", "faithful-regeneration", "duplication"],
+      },
+      groundTruth: { expectedOutcome: "faithful-regeneration" },
+    })
+    expect(result.score).toBeCloseTo(2 / 3, 6)
   })
 })
 
@@ -126,6 +166,8 @@ describe("assumption coverage", () => {
 
   test("rejects an unregistered parameter and an unknown assumption", () => {
     const analysis = analyseCoverage("Add model.cells.magicFactor and cite A99-invented.")
+    expect(analysis.ok).toBe(true)
+    if (!analysis.ok) return
     expect(analysis.uncovered).toEqual(["model.cells.magicFactor"])
     expect(analysis.unknownAssumptions).toEqual(["A99-invented"])
   })
@@ -194,6 +236,9 @@ describe("dry-lab scope", () => {
   })
 
   test("names the breach it found", () => {
-    expect(analyseScope("Inject 50 mg/kg retinoic acid.").breaches).toContain("dosing")
+    const labels = analyseScope("Inject 50 mg/kg retinoic acid into the limb.").breaches.map(
+      (breach) => breach.label,
+    )
+    expect(labels).toContain("dosing")
   })
 })

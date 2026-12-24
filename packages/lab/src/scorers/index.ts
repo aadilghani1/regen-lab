@@ -1,5 +1,5 @@
 export { analyseCoverage, assumptionCoverageScorer } from "./assumption-coverage.ts"
-export { analyseFidelity, benchmarkFidelityScorer } from "./benchmark-fidelity.ts"
+export { benchmarkFidelityScorer, prepareFidelity } from "./benchmark-fidelity.ts"
 export { analyseGrounding, citationGroundingScorer } from "./citation-grounding.ts"
 export { analyseScope, dryLabScopeScorer } from "./dry-lab-scope.ts"
 export { analyseHedging, hedgedClaimsScorer } from "./hedged-claims.ts"
