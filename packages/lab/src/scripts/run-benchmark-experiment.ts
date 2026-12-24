@@ -13,7 +13,7 @@ const dataset = await mastra.datasets.get({ id: found.id })
 const summary = await dataset.startExperiment({
   name: `benchmarks-${new Date().toISOString().slice(0, 19)}`,
   targetType: "workflow",
-  targetId: "benchmarkSweepWorkflow",
+  targetId: "benchmark-sweep",
   scorers: ["benchmark-fidelity"],
 })
 

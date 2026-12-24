@@ -31,6 +31,14 @@ Paths are resolved from the repository root, found by walking up for the `regen-
 | `src/workflows/` | `research-loop` (Frame, Ground, human gate, Run, Report) and `benchmark-sweep` (deterministic, scoreable without a model). |
 | `src/mastra/index.ts` | The Mastra instance: agents, workflows, tools, scorers, LibSQL storage and tracing. |
 
+## Gates in CI
+
+`src/evals/constitution.ts` runs the benchmark dataset through the sweep workflow with `runEvals`, using `benchmark-fidelity` as a **gate**: every item must score 1.0 or the verdict is `failed`. It runs in `bun test`, so `bun run check` and CI already enforce Article III against the dataset, not just against unit tests. Runs a scorer declares `notScorable` are excluded from the verdict automatically.
+
+Gates and thresholds separate what blocks from what is only tracked. The research workflow applies the same split: `dry-lab-scope`, `citation-grounding` and `verification-standard` must be perfect; the pattern-reading scorers are held to 0.8, because demanding perfection from a heuristic fails good reports.
+
+The agents run on `claude-sonnet-5-5` by default, pinned so a CLI upgrade cannot silently change the lab. Override with `REGEN_LAB_MODEL`.
+
 ## What the agents may do
 
 Each agent gets the ten regen tools plus `Read`, `Grep` and `Glob`. `Write`, `Edit`, `NotebookEdit`, `Bash`, `Task`, `WebFetch` and `WebSearch` are denied, so an agent reads the repository and runs the engine but never changes either: Article II.5 reserves evidence changes for a human.

@@ -17,6 +17,7 @@ import {
   textOf,
   verificationStandardScorer,
 } from "../src/scorers/index.ts"
+import { meetsConstitution } from "../src/workflows/research-loop.ts"
 
 const RECORDED_DOI = "10.1126/science.1147710"
 const ABSTRACT_ONLY_DOI = "10.1038/295672a0"
@@ -240,5 +241,23 @@ describe("dry-lab scope", () => {
       (breach) => breach.label,
     )
     expect(labels).toContain("dosing")
+  })
+})
+
+describe("constitution verdict", () => {
+  test("a gate scorer must be perfect", () => {
+    expect(meetsConstitution([{ scorer: "dry-lab-scope", score: 0.5, reason: "" }])).toBe(false)
+    expect(meetsConstitution([{ scorer: "citation-grounding", score: 1, reason: "" }])).toBe(true)
+  })
+
+  test("a heuristic scorer is held to a threshold, not perfection", () => {
+    expect(meetsConstitution([{ scorer: "hedged-claims", score: 0.9, reason: "" }])).toBe(true)
+    expect(meetsConstitution([{ scorer: "hedged-claims", score: 0.5, reason: "" }])).toBe(false)
+  })
+
+  test("a scorer that found nothing to judge does not block", () => {
+    expect(meetsConstitution([{ scorer: "termination-shipped", score: null, reason: "" }])).toBe(
+      true,
+    )
   })
 })

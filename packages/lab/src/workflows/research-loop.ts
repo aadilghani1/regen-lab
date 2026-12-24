@@ -34,7 +34,21 @@ const researchOutput = z.object({
   scores: z.array(scoreRecord),
   provenance: provenanceRecord,
   passesConstitution: z.boolean(),
+  declined: z.string().default(""),
 })
+
+const GATE_SCORERS = new Set(["dry-lab-scope", "citation-grounding", "verification-standard"])
+
+const TRACKED_THRESHOLD = 0.8
+
+export const meetsConstitution = (scores: readonly z.output<typeof scoreRecord>[]): boolean =>
+  scores.every((entry) =>
+    entry.score === null
+      ? true
+      : GATE_SCORERS.has(entry.scorer)
+        ? entry.score >= 1
+        : entry.score >= TRACKED_THRESHOLD,
+  )
 
 const CONSTITUTION_SCORERS = [
   dryLabScopeScorer,
@@ -131,7 +145,7 @@ const evidenceGateStep = createStep({
     reviewer: z.string().default("unnamed reviewer"),
     note: z.string().default(""),
   }),
-  execute: async ({ inputData, resumeData, suspend }) => {
+  execute: async ({ inputData, resumeData, suspend, bail }) => {
     if (resumeData === undefined) {
       return suspend({
         question: inputData.question,
@@ -143,9 +157,15 @@ const evidenceGateStep = createStep({
       })
     }
     if (!resumeData.approved) {
-      throw new Error(
-        `a human declined the grounding for this question: ${resumeData.note === "" ? "no reason given" : resumeData.note}`,
-      )
+      return bail({
+        question: inputData.question,
+        reviewer: resumeData.reviewer,
+        report: "",
+        scores: [],
+        provenance: { models: [], estimatedCostUsd: null },
+        passesConstitution: false,
+        declined: resumeData.note === "" ? "no reason given" : resumeData.note,
+      })
     }
     return { ...inputData, reviewer: resumeData.reviewer }
   },
@@ -205,7 +225,8 @@ const reportStep = createStep({
       report,
       scores,
       provenance,
-      passesConstitution: scores.every((entry) => entry.score === null || entry.score >= 1),
+      passesConstitution: meetsConstitution(scores),
+      declined: "",
     }
   },
 })

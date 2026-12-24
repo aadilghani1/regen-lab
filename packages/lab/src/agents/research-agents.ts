@@ -4,8 +4,11 @@ import { regenMcpServer } from "../tools/claude-tools.ts"
 import { CONSTITUTION_PREAMBLE, TOOL_GUIDANCE } from "./instructions.ts"
 import { DENIED_BUILT_INS, denyUnlessPermitted, READ_ONLY_BUILT_INS } from "./permissions.ts"
 
+export const LAB_MODEL = process.env.REGEN_LAB_MODEL ?? "claude-sonnet-5-5"
+
 const sdkOptionsFor = (role: string, maxTurns: number) => ({
   cwd: repositoryRoot,
+  model: LAB_MODEL,
   systemPrompt: {
     type: "custom" as const,
     prompt: `${CONSTITUTION_PREAMBLE}\n\n${role}\n\n${TOOL_GUIDANCE}`,
