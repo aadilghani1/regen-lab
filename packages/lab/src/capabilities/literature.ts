@@ -33,7 +33,7 @@ const LOCATOR_PATTERN = /\b(fig(?:ure)?\.?\s*\d|results|discussion|methods|table
 
 const unique = (values: readonly string[]): readonly string[] => [...new Set(values)]
 
-const normaliseDoi = (value: string): string => value.toLowerCase().replace(/[.,;)\]]+$/, "")
+const normaliseDoi = (value: string): string => value.toLowerCase().replace(/[\s.,;:)\]}>"']+$/, "")
 
 export interface LiteratureNote {
   readonly file: string

@@ -18,6 +18,7 @@ import {
 } from "../src/capabilities/simulation.ts"
 import { benchmarkItems, citationItems, scopeItems } from "../src/datasets/items.ts"
 import { ASSUMPTIONS_PATH, repositoryRoot } from "../src/paths.ts"
+import { analyseGrounding } from "../src/scorers/index.ts"
 
 describe("scenario capability", () => {
   test("the catalog declares an expected outcome for every benchmark", () => {
@@ -172,5 +173,22 @@ describe("repository root", () => {
   test("the records the lab reads live under that root", () => {
     expect(ASSUMPTIONS_PATH.startsWith(repositoryRoot)).toBe(true)
     expect(existsSync(ASSUMPTIONS_PATH)).toBe(true)
+  })
+})
+
+describe("citation extraction in prose", () => {
+  test.each([
+    ["trailing parentheses and colon", "(Singer 1952, doi:10.1086/398873)):", "10.1086/398873"],
+    ["sentence-final full stop", "reported in 10.1038/nature08152.", "10.1038/nature08152"],
+    ["bracketed", "[10.1126/science.1147710]", "10.1126/science.1147710"],
+  ])("reads a DOI cited with %s", (_label, prose, expected) => {
+    expect(extractCitations(prose).dois).toEqual([expected])
+    expect(verifyCitation(expected).known).toBe(true)
+  })
+
+  test("a recorded DOI stays recognised when cited inside prose", () => {
+    const analysis = analyseGrounding("See (10.1086/398873)): and 10.9999/fabricated.2031.001.")
+    expect(analysis.known).toEqual(["10.1086/398873"])
+    expect(analysis.invented).toEqual(["10.9999/fabricated.2031.001"])
   })
 })
