@@ -1,18 +1,21 @@
 import { ClaudeSDKAgent } from "@mastra/claude"
-import { pathOf } from "../paths.ts"
-import { regenMcpServer, regenToolNames } from "../tools/claude-tools.ts"
+import { repositoryRoot } from "../paths.ts"
+import { regenMcpServer } from "../tools/claude-tools.ts"
 import { CONSTITUTION_PREAMBLE, TOOL_GUIDANCE } from "./instructions.ts"
-
-const READ_ONLY_TOOLS = ["Read", "Grep", "Glob"]
+import { DENIED_BUILT_INS, denyUnlessPermitted, READ_ONLY_BUILT_INS } from "./permissions.ts"
 
 const sdkOptionsFor = (role: string, maxTurns: number) => ({
-  cwd: pathOf("."),
+  cwd: repositoryRoot,
   systemPrompt: {
     type: "custom" as const,
     prompt: `${CONSTITUTION_PREAMBLE}\n\n${role}\n\n${TOOL_GUIDANCE}`,
   },
   mcpServers: { regen: regenMcpServer },
-  allowedTools: [...regenToolNames, ...READ_ONLY_TOOLS],
+  tools: [...READ_ONLY_BUILT_INS],
+  disallowedTools: [...DENIED_BUILT_INS],
+  canUseTool: denyUnlessPermitted,
+  settingSources: [],
+  permissionMode: "default" as const,
   maxTurns,
 })
 
