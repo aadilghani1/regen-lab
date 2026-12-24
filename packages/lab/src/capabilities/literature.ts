@@ -36,11 +36,16 @@ const LOCATOR_PATTERN = /\b(fig(?:ure)?\.?\s*\d|results|discussion|methods|table
 
 const unique = (values: readonly string[]): readonly string[] => [...new Set(values)]
 
+const TRAILING_CHARACTERS = new Set([..." \t\n\r\f\v.,;:)]}>\"'"])
+
+const withoutTrailingCharacters = (value: string): string => {
+  let end = value.length
+  while (end > 0 && TRAILING_CHARACTERS.has(value.charAt(end - 1))) end -= 1
+  return value.slice(0, end)
+}
+
 const normaliseDoi = (value: string): string =>
-  value
-    .replace(/[\s.,;:)\]}>"']+$/, "")
-    .replace(TRAILING_SENTENCE, "")
-    .toLowerCase()
+  withoutTrailingCharacters(value).replace(TRAILING_SENTENCE, "").toLowerCase()
 
 export interface LiteratureNote {
   readonly file: string

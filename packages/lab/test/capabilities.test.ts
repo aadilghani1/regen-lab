@@ -174,3 +174,19 @@ describe("citation extraction in prose", () => {
     expect(analysis.unrecorded).toEqual(["10.9999/fabricated.2031.001"])
   })
 })
+
+describe("citation input is untrusted", () => {
+  test("a long run of whitespace does not stall the normaliser", () => {
+    const attack = `10.1234/x${"\t".repeat(200_000)}`
+    const started = performance.now()
+    verifyCitation(attack)
+    expect(performance.now() - started).toBeLessThan(1_000)
+  })
+
+  test.each([
+    ["trailing tabs", `10.1126/science.1147710${"\t".repeat(500)}`],
+    ["trailing spaces and punctuation", "10.1126/science.1147710 ).,;"],
+  ])("a recorded DOI still resolves with %s", (_label, reference) => {
+    expect(verifyCitation(reference).known).toBe(true)
+  })
+})
