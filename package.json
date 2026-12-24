@@ -22,7 +22,11 @@
     "dev:viewer": "bun run --cwd packages/viewer dev",
     "build:viewer": "bun run --cwd packages/viewer build",
     "check": "bun run typecheck && bun run lint && bun run lint:comments && bun test && bun run bench",
-    "library": "python3 scripts/research_library.py"
+    "library": "python3 scripts/research_library.py",
+    "lab:seed": "bun packages/lab/src/scripts/seed-datasets.ts",
+    "lab:benchmarks": "bun packages/lab/src/scripts/run-benchmark-experiment.ts",
+    "lab:audit": "bun packages/lab/src/scripts/audit.ts",
+    "lab:studio": "mastra dev -d packages/lab/src/mastra"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
