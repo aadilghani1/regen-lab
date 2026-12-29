@@ -52,7 +52,7 @@ def counts(group, baseline=(1, 1, 1), late=(8, 8, 8), times=TIMES):
         values = []
         for time in times:
             values += [str(x) for x in (baseline if time == "0h" else late)]
-        rows.append("\t".join([gene, "id"] + values))
+        rows.append("\t".join([gene, "id", *values]))
     return gzip.compress(("\n".join(rows)).encode())
 
 
@@ -79,7 +79,7 @@ class Score(unittest.TestCase):
     def history(self, **plan):
         full = {"axNew": True, "mouseNew": True, "mouseWithoutMacrophages": False, "axWorseJoin": True}
         full.update(plan)
-        full.update({gene: "higher" for gene in ("Mmp9", "Tgfb1", "Ctsk", "Acp5", "Dcstamp", "Runx2", "Sp7", "Bglap")})
+        full.update(dict.fromkeys(("Mmp9", "Tgfb1", "Ctsk", "Acp5", "Dcstamp", "Runx2", "Sp7", "Bglap"), "higher"))
         return {"only": {"plan": full}}
 
     def scored(self, **kwargs):

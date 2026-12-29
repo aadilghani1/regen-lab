@@ -22,7 +22,7 @@ def graph(local_pdfs=True):
                                    f"pmid:{pmid}" if pmid else None, fallback) if x]
         key = next((aliases[x] for x in identifiers if x in aliases), identifiers[0])
         aliases.update(dict.fromkeys(identifiers, key))
-        node = nodes.setdefault(key, dict(id=key, kind="Paper", title=title, text="", source=""))
+        node = nodes.setdefault(key, {"id": key, "kind": "Paper", "title": title, "text": "", "source": ""})
         if doi:
             node["source"] = f"https://doi.org/{doi}"
         elif pmid and not node["source"]:
@@ -33,7 +33,13 @@ def graph(local_pdfs=True):
     for line in (ROOT / "literature/search-log.jsonl").read_text().splitlines():
         if line.strip():
             d = json.loads(line)
-            paper(re.sub(r"</?(?:i|b|sub|sup)>", "", html.unescape(d["title"])), d["doi"], d["pmid"], f'{d["source"]}:{d["id"]}', authors=d["authors"] or "")
+            paper(
+                re.sub(r"</?(?:i|b|sub|sup)>", "", html.unescape(d["title"])),
+                d["doi"],
+                d["pmid"],
+                f'{d["source"]}:{d["id"]}',
+                authors=d["authors"] or "",
+            )
     for path in sorted((ROOT / "literature/full-text").glob("*.json")):
         d = json.loads(path.read_text())
         cached = ROOT.parent / ".regen-paper-cache" / path.with_suffix(".txt").name
@@ -50,22 +56,22 @@ def graph(local_pdfs=True):
             nodes[key]["format"] = "PDF extraction"
     for d in tomllib.loads((ROOT / "evidence/assumptions.toml").read_text())["assumption"]:
         key = d["id"]
-        nodes[key] = dict(id=key, kind="Model rule", title=key, text=d["statement"],
-                          status=d["status"], module=d["module"])
+        nodes[key] = {"id": key, "kind": "Model rule", "title": key, "text": d["statement"],
+                          "status": d["status"], "module": d["module"]}
         for ref in d.get("citations", []):
             target = paper(ref["ref"], ref.get("doi"), ref.get("pmid"), ref["ref"])
             edges.add((key, "cites", target))
     for path in sorted((ROOT / "packages/scenarios/catalog").glob("*.toml")):
         d = tomllib.loads(path.read_text())
         key = "scenario:" + d["name"]
-        nodes[key] = dict(id=key, kind="Scenario", title=d["name"], text=d["summary"])
+        nodes[key] = {"id": key, "kind": "Scenario", "title": d["name"], "text": d["summary"]}
         for target in d.get("benchmark", {}).get("assumptions", []):
             edges.add((key, "uses rule", target))
     for path in sorted((ROOT / "literature/notes").glob("*.md")):
         body = path.read_text()
         key = "note:" + path.stem
-        nodes[key] = dict(id=key, kind="Reading note", title=body.splitlines()[0].lstrip("# "), text=body)
-        for pmid in re.findall(r"\bPMID\s*:?\s*(\d+)", body, re.I):
+        nodes[key] = {"id": key, "kind": "Reading note", "title": body.splitlines()[0].lstrip("# "), "text": body}
+        for pmid in re.findall(r"\bPMID\s*:?\s*(\d+)", body, re.IGNORECASE):
             target = aliases.get(f"pmid:{pmid}")
             if target:
                 edges.add((key, "discusses", target))
@@ -75,7 +81,7 @@ def graph(local_pdfs=True):
     for n in nodes.values():
         if n.get("origin"):
             references = n["text"].partition("\nReferences\n")[2]
-            for doi in re.findall(r"10\.\d{4,9}/[^\s]+", references, re.I):
+            for doi in re.findall(r"10\.\d{4,9}/[^\s]+", references, re.IGNORECASE):
                 target = aliases.get("doi:" + doi.rstrip(".,;").lower())
                 if target and target != n["id"]:
                     edges.add((n["id"], "cites", target))
@@ -113,7 +119,7 @@ def build():
         conn.close()
         path.replace(DB)
     with tempfile.NamedTemporaryFile(dir=WEB.parent, mode="w", delete=False) as f:
-        json.dump(dict(nodes=nodes, edges=edges), f, ensure_ascii=False)
+        json.dump({"nodes": nodes, "edges": edges}, f, ensure_ascii=False)
     Path(f.name).replace(WEB)
     print(f"Indexed {len(nodes)} records and {len(edges)} connections.")
 
@@ -132,7 +138,7 @@ def main():
             if n.get("origin"):
                 n["text"] = ""
         dest = ROOT / "packages/viewer/dist/research-index.json"
-        dest.write_text(json.dumps(dict(nodes=nodes, edges=edges), ensure_ascii=False))
+        dest.write_text(json.dumps({"nodes": nodes, "edges": edges}, ensure_ascii=False))
         return
     if args.command == "build":
         build()
@@ -141,12 +147,19 @@ def main():
         build()
     conn = sqlite3.connect(DB)
     if args.command == "neighbors":
-        rows = conn.execute("SELECT subject,relation,object FROM edges WHERE subject=? OR object=? ORDER BY 1,2,3", (args.id, args.id))
+        rows = conn.execute(
+            "SELECT subject,relation,object FROM edges WHERE subject=? OR object=? ORDER BY 1,2,3",
+            (args.id, args.id),
+        )
     else:
         terms = re.findall(r"\w+", args.query)
         if not terms:
             parser.error("Enter at least one search term")
-        rows = conn.execute("SELECT id,title,snippet(documents,2,'[',']','…',18) FROM documents WHERE documents MATCH ? ORDER BY rank", (" AND ".join(f'"{t}"' for t in terms),))
+        rows = conn.execute(
+            "SELECT id,title,snippet(documents,2,'[',']','…',18) FROM documents"
+            " WHERE documents MATCH ? ORDER BY rank",
+            (" AND ".join(f'"{t}"' for t in terms),),
+        )
     for row in rows:
         print("\t".join(row))
     conn.close()

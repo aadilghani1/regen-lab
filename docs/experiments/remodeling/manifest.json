@@ -2,6 +2,20 @@
   "commit": "129746176ae894b4b12db3f3aba24ab1c1df1161",
   "seed": null,
   "runId": "608c2f43-162d-4359-9edd-ea7c85283c53",
+  "sources": {
+    "axcsv": {
+      "dataset": "remodeling-axcsv",
+      "sha256": "a8bf93630cbcd6fcdc71fce66e61438afc8d0b4bad46b7c59f5ef875adbf5574"
+    },
+    "c1": {
+      "dataset": "remodeling-c1",
+      "sha256": "d5074ef8bc959e0bf3c4e0f6701bb37121ca463df2a69747fbaace296598c780"
+    },
+    "c2": {
+      "dataset": "remodeling-c2",
+      "sha256": "c75ecd77b321f2638154dd979dfa11d3bb931e18d4f55b659d16155b98716dff"
+    }
+  },
   "discrepancies": [["Radius", "v3", 2, 3]],
   "integration": {
     "discrepancies": [["Radius", "v3", 2, 3]],

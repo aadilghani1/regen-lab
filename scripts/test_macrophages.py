@@ -2,7 +2,6 @@ import unittest
 
 from macrophages import evaluate, populations, study_verdict
 
-
 NAMES = {
     1: "C1qa",
     2: "C1qb",
@@ -51,7 +50,7 @@ class Evaluate(unittest.TestCase):
                 genes[8] = 1
             genes[6] = other_ligand
             cells[200 + i] = genes
-        totals = {k: 1000 for k in cells}
+        totals = dict.fromkeys(cells, 1000)
         return cells, totals
 
     def test_enrichment_and_receptor_pass(self):

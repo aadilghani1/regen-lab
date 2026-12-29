@@ -34,6 +34,7 @@ OBSERVED = {"axNew": True, "mouseNew": True, "mouseWithoutMacrophages": False}
 GROUPS = {"u": "Untreated", "v": "Vehicle control", "z": "Reduced resorption (zoledronate)"}
 INTEGRATION_DAY = 45
 PLATFORMS = {"c1": "Illumina HiSeq 2500 (GPL17021)", "c2": "Illumina HiSeq 4000 (GPL21103)"}
+DATASETS = {"axcsv": "remodeling-axcsv", "c1": "remodeling-c1", "c2": "remodeling-c2"}
 
 
 def source(name, cache):
@@ -88,7 +89,7 @@ def mouse(raw, group):
         values = list(map(float, fields))
         if len(values) != len(names) or any(x < 0 or not math.isfinite(x) for x in values):
             raise ValueError(symbol)
-        totals = [a + b for a, b in zip(totals, values)]
+        totals = [a + b for a, b in zip(totals, values, strict=True)]
         if symbol in DAYS:
             if symbol in counts:
                 raise ValueError("Ambiguous gene " + symbol)
@@ -97,7 +98,7 @@ def mouse(raw, group):
     def samples(gene, time):
         values = [
             value * 1e6 / total
-            for name, value, total in zip(names, counts[gene], totals)
+            for name, value, total in zip(names, counts[gene], totals, strict=True)
             if name.startswith(group + "_" + time + "_")
         ]
         if len(values) < 3:
@@ -187,6 +188,10 @@ def score(history, ax, reg, nr):
 
 def main():
     cache = Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "--record" else None
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from registry import linked
+
+    sources = linked(SOURCES, DATASETS)
     ax = integration(source("axcsv", cache))
     reg = mouse(source("c1", cache), "Reg")
     nr = mouse(source("c2", cache), "NR")
@@ -210,6 +215,7 @@ def main():
                 "commit": git("rev-parse", "HEAD"),
                 "seed": None,
                 "runId": history["runId"],
+                "sources": sources,
                 "discrepancies": ax["discrepancies"],
                 "integration": ax,
                 "samples": {g: [len(v) for v in reg[g] + nr[g]] for g in DAYS},

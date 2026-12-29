@@ -17,13 +17,14 @@ Each step ends on its completion criterion.
 
 `packages/lab` runs this workflow on Mastra, with Claude Code as the agent runtime: one agent per step, the Constitution as scorers, and datasets built from the repository's own records ([ADR 0006](docs/adr/0006-mastra-research-layer.md)). Use it, but it does not replace your judgement, and a scorer's verdict is not a merge approval.
 
-- `bun run lab:audit` before and after a change that touches a benchmark or the evidence registry. It reports what would block a merge today.
+- `bun run lab:audit` before and after a change that touches a benchmark or the evidence registry. It reports which of those automated checks fail. A clean audit is not a review.
 - Agents reach the engine through tools, never by reasoning about what a run would produce. A result that is not a tracked run is not a result.
 - A new capability needs registering in **both** tool adapters (`src/tools/mastra-tools.ts` and `src/tools/claude-tools.ts`), or half the lab cannot see it.
 - The deterministic scorers run in `bun test`. Keep them deterministic: an eval that depends on a model's mood cannot pin a biological claim.
 
 ## Code rules
 
+- **Python is linted too.** `ruff check .` gates `scripts/`, pinned in CI. It is not in `bun run check`, because ruff is not a bun dependency; run it yourself before pushing.
 - **No comments.** Names carry meaning; `docs/` carries the why. `bun run lint:comments` enforces this. Outside `packages/core`, a tool directive is allowed only with a GitHub issue link.
 - **Functional TypeScript.** Pure functions, `readonly` data, discriminated unions. Mutation is allowed only inside functions named `…Into`, on buffers the caller owns.
 - **`packages/core` has zero dependencies and no I/O.** Effect-TS lives at the edges (`research`, `cli`) and never crosses into core (ADR 0004).
