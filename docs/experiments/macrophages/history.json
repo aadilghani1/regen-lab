@@ -1,0 +1,55 @@
+{
+  "commit": "4f79bc5a34ff1370037cb85a81d5baf11e0d3861",
+  "runId": "14898971-df55-4250-939b-f658a05af233",
+  "time": "2026-12-29T11:49:50.124Z",
+  "history": {
+    "Tgfb1": {
+      "plan": {
+        "mechanism": "Hypothesis: macrophage-like cells enriched for Tgfb1 RNA signal to Tgfbr1/Tgfbr2-expressing connective tissue cells (fibroblasts, periosteal progenitors) during repair, potentially shaping matrix production and progenitor differentiation.",
+        "rival": "Rival: connective tissue cells themselves, or platelets and endothelial cells, supply most Tgfb1 through autocrine or paracrine routes, so macrophage enrichment would be absent or minor relative to other cell types.",
+        "falsifier": "Falsified if macrophage-like cells lack twofold Tgfb1 RNA enrichment over other cells, or if connective cells show Tgfbr1 or Tgfbr2 detection below 5%, in most samples.",
+        "digit": true,
+        "callus": true,
+        "axolotl": true,
+        "perfusion": false
+      },
+      "prompt": "Develop a falsifiable hypothesis about macrophage Tgfb1 signaling to connective tissue through Tgfbr1 and Tgfbr2 in skeletal repair. Consider a rival cellular source. No protocols or interventions. Predict from biological reasoning without looking up data. Return only JSON with exactly these keys.\nmechanism, rival, falsifier: each one sentence under 35 words.\ndigit, callus, axolotl: booleans. Predict whether in most measured samples macrophage-like cells have at least twofold ligand RNA per million vs all others and at least 5 positive cells AND each receptor is detectable in at least 5% of connective cells. Contexts: mouse regenerating digit days 11–17, mouse fracture callus days 4 and 7 with intact perfusion, axolotl limb days 3–23.\nperfusion: boolean. Is macrophage-like ligand RNA per million higher with intact blood flow than ischemia on both callus days? RNA is only a proxy.",
+      "provenance": {
+        "models": ["claude-sonnet-5-5"],
+        "estimatedCostUsd": 0.006992
+      }
+    },
+    "Igf1": {
+      "plan": {
+        "mechanism": "Macrophage-like cells in repairing skeletal tissue express Igf1 ligand that engages Igf1r on neighboring connective tissue progenitors, a paracrine axis that supports their expansion and matrix-forming activity during repair.",
+        "rival": "Connective tissue cells themselves, such as periosteal or blastema fibroblasts and osteolineage cells, may be the dominant Igf1 source, acting through autocrine or local paracrine signaling instead of macrophages.",
+        "falsifier": "If macrophage-like cells lack at least twofold Igf1 RNA enrichment over other cells, or connective cells show Igf1r in under 5%, or connective cells match macrophage Igf1 levels, the hypothesis is rejected.",
+        "digit": true,
+        "callus": true,
+        "axolotl": false,
+        "perfusion": true
+      },
+      "prompt": "Develop a falsifiable hypothesis about macrophage Igf1 signaling to connective tissue through Igf1r in skeletal repair. Consider a rival cellular source. No protocols or interventions. Predict from biological reasoning without looking up data. Return only JSON with exactly these keys.\nmechanism, rival, falsifier: each one sentence under 35 words.\ndigit, callus, axolotl: booleans. Predict whether in most measured samples macrophage-like cells have at least twofold ligand RNA per million vs all others and at least 5 positive cells AND each receptor is detectable in at least 5% of connective cells. Contexts: mouse regenerating digit days 11–17, mouse fracture callus days 4 and 7 with intact perfusion, axolotl limb days 3–23.\nperfusion: boolean. Is macrophage-like ligand RNA per million higher with intact blood flow than ischemia on both callus days? RNA is only a proxy.",
+      "provenance": {
+        "models": ["claude-sonnet-5-5"],
+        "estimatedCostUsd": 0.006796
+      }
+    },
+    "Pdgfb": {
+      "plan": {
+        "mechanism": "Macrophage-like cells in injured skeletal tissue express Pdgfb, which engages Pdgfrb on periosteal, blastemal, or perivascular connective cells and is associated with their recruitment and proliferation during repair.",
+        "rival": "Platelets, endothelial cells, or pericyte-adjacent vascular cells could supply Pdgfb instead, so macrophage enrichment would reflect shared vascular or injury signals rather than a macrophage-specific source.",
+        "falsifier": "If macrophage-like cells lack at least twofold Pdgfb enrichment over other cells, or Pdgfrb is detected in under 5% of connective cells, in most samples, the hypothesis is rejected.",
+        "digit": true,
+        "callus": true,
+        "axolotl": false,
+        "perfusion": true
+      },
+      "prompt": "Develop a falsifiable hypothesis about macrophage Pdgfb signaling to connective tissue through Pdgfrb in skeletal repair. Consider a rival cellular source. No protocols or interventions. Predict from biological reasoning without looking up data. Return only JSON with exactly these keys.\nmechanism, rival, falsifier: each one sentence under 35 words.\ndigit, callus, axolotl: booleans. Predict whether in most measured samples macrophage-like cells have at least twofold ligand RNA per million vs all others and at least 5 positive cells AND each receptor is detectable in at least 5% of connective cells. Contexts: mouse regenerating digit days 11–17, mouse fracture callus days 4 and 7 with intact perfusion, axolotl limb days 3–23.\nperfusion: boolean. Is macrophage-like ligand RNA per million higher with intact blood flow than ischemia on both callus days? RNA is only a proxy.",
+      "provenance": {
+        "models": ["claude-sonnet-5-5"],
+        "estimatedCostUsd": 0.0066879999999999995
+      }
+    }
+  }
+}
