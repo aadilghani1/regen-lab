@@ -95,3 +95,14 @@ module = "trigger"
 statement = "A candidate macrophage-to-connective-tissue signal has sender-enriched ligand RNA and detectable receptor RNA in the receiving population during skeletal repair."
 status = "hypothesis"
 notes = "An exploratory screen for TGF-beta1, IGF-1 and PDGF-B. RNA does not establish secretion, activation or necessity. No change to growth or termination."
+
+[[assumption]]
+id = "A12-positional-interaction"
+module = "pattern"
+statement = "In this model the initial wound can signal in anterior-only tissue. Continued distal signal production after wound closure requires both positional identities."
+status = "hypothesis"
+params = ["model.treatment.positionalTissue"]
+citations = [
+  { ref = "Nacu E. et al. (2016) FGF8 and SHH substitute for anterior-posterior tissue interactions to induce limb regeneration. Nature.", doi = "10.1038/nature17972", pmid = "27120163" },
+]
+notes = "The abstract supports the qualitative anterior-only contrast. Switching production at wound closure is a modelling choice."
