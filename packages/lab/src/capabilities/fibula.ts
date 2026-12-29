@@ -148,3 +148,72 @@ export const evaluateFibula = (input: unknown) => {
     discovery: false,
   }
 }
+
+export const challengeForecasts = (input: unknown, observations: readonly Counts[]) => {
+  const {
+    grid,
+    training: [low, high],
+  } = freezeForecasts(input)
+  const rows = z.array(counts).min(1).parse(observations)
+  const comparison = compareForecasts(grid, rows)
+  const nearest = rows.map((row) => {
+    const distance = Math.abs(row.gap - low.gap) - Math.abs(row.gap - high.gap)
+    const predicted =
+      distance === 0 ? (rate(low) + rate(high)) / 2 : rate(distance < 0 ? low : high)
+    return { ...row, predicted, loss: brier(row, predicted) }
+  })
+  const nearestLoss =
+    nearest.reduce((sum, row) => sum + row.loss * row.limbs, 0) /
+    nearest.reduce((sum, row) => sum + row.limbs, 0)
+  return { comparison, nearest, nearestLoss, discovery: false }
+}
+
+const replicationSchema = z.strictObject({
+  species: z.literal("Ambystoma mexicanum"),
+  bone: z.literal("fibula"),
+  endpoint: z.literal("spontaneous skeletal bridging including cartilage"),
+  months: z.literal(3),
+  gapUnit: z.literal("percent of original length"),
+  doi: z
+    .string()
+    .regex(/^10\.\d{4,9}\/\S+$/i)
+    .refine((doi) => !doi.toLowerCase().startsWith("10.1371/journal.pone.0130819")),
+  locator: z.string().trim().min(2),
+  independenceReview: z.string().trim().min(12),
+  groups: z.array(counts).min(1),
+})
+
+export const replication = (raw: string, checksum: string, target: number) => {
+  if (sha256(raw) !== checksum) throw new Error("Replication checksum mismatch")
+  const study = replicationSchema.parse(JSON.parse(raw))
+  const matches = study.groups.filter((group) => group.gap === target)
+  if (matches.length !== 1) throw new Error("Expected exactly one group at the frozen gap")
+  return { study, observed: matches[0] }
+}
+
+export const registeredReplication = (id: string, target: number) => {
+  const safeId = z
+    .string()
+    .regex(/^fibula-[a-z0-9-]+$/)
+    .parse(id)
+  const registry = z
+    .object({
+      dataset: z.array(
+        z.object({
+          id: z.string(),
+          source_url: z.url(),
+          accession: z.string().min(1),
+          license: z.string().min(1),
+          sha256: z.string(),
+        }),
+      ),
+    })
+    .parse(parse(readFileSync(pathOf("data/registry.toml"), "utf8")))
+  const entries = registry.dataset.filter((row) => row.id === safeId)
+  if (entries.length !== 1) throw new Error("Expected one registered replication")
+  const entry = entries[0]
+  return {
+    entry,
+    ...replication(readFileSync(pathOf("data/" + safeId + ".json"), "utf8"), entry.sha256, target),
+  }
+}

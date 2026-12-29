@@ -1,11 +1,13 @@
 import { describe, expect, test } from "bun:test"
 import {
   brier,
+  challengeForecasts,
   compareForecasts,
   evaluateFibula,
   fibulaStudy,
   freezeForecasts,
   parseFibula,
+  replication,
   sha256,
 } from "../src/capabilities/fibula.ts"
 import { regenToolNames } from "../src/tools/claude-tools.ts"
@@ -85,4 +87,42 @@ describe("axolotl skeletal bridging", () => {
     ).toBe(false)
     expect(meetsConstitution([])).toBe(false)
   })
+})
+
+test("the nearest control uses the training groups and averages equal distances", () => {
+  const challenge = challengeForecasts(plans, fibulaStudy().withheld)
+  expect(challenge.nearestLoss).toBeCloseTo(0.0575)
+  expect(challengeForecasts(plans, [{ gap: 30, bridged: 2, limbs: 3 }]).nearest[0].predicted).toBe(
+    0.4,
+  )
+})
+
+test("external comparisons require the frozen endpoint and a separate source", () => {
+  const group = { gap: 35, bridged: 2, limbs: 6 }
+  const load = (changes: Record<string, unknown>) => {
+    const raw = JSON.stringify({
+      species: "Ambystoma mexicanum",
+      bone: "fibula",
+      months: 3,
+      endpoint: "spontaneous skeletal bridging including cartilage",
+      gapUnit: "percent of original length",
+      doi: "10.9999/test-fixture",
+      locator: "fixture",
+      independenceReview: "synthetic test only",
+      groups: [group],
+      ...changes,
+    })
+    return replication(raw, sha256(raw), 35)
+  }
+  expect(load({}).observed).toEqual(group)
+  for (const change of [
+    { species: "mouse" },
+    { bone: "femur" },
+    { months: 2 },
+    { doi: "10.1371/journal.pone.0130819" },
+    { groups: [group, group] },
+    { groups: [{ ...group, gap: 20 }] },
+  ]) {
+    expect(() => load(change)).toThrow()
+  }
 })

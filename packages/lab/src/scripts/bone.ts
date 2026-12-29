@@ -2,7 +2,14 @@ import { execFileSync } from "node:child_process"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { isDeepStrictEqual } from "node:util"
-import { evaluateFibula, freezeForecasts, sha256 } from "../capabilities/fibula.ts"
+import {
+  challengeForecasts,
+  evaluateFibula,
+  fibulaStudy,
+  freezeForecasts,
+  registeredReplication,
+  sha256,
+} from "../capabilities/fibula.ts"
 import { RUNS_DIRECTORY, repositoryRoot } from "../paths.ts"
 import { forecastRecord } from "../workflows/fibula.ts"
 
@@ -64,10 +71,40 @@ const replay = (dir: string) => {
   if (!isDeepStrictEqual(metrics, read(dir, "metrics.json")))
     throw new Error("Archived scores differ from replay")
   console.log(dir, manifest.commit, encode(metrics))
+  return { config, manifest, metrics }
 }
 
 const args = process.argv.slice(2)
 if (args.length === 0) replay(await archive())
 else if (args.length === 2 && args[0] === "--replay") replay(args[1])
-else throw new Error("Usage: bun run lab:bone [--replay folder]")
+else if (
+  (args[0] === "--challenge" && args.length === 2) ||
+  (args[0] === "--external" && args.length === 3)
+) {
+  if (git("status", "--porcelain")) throw new Error("Commit the research configuration first")
+  const { config, manifest, metrics } = replay(args[1])
+  const external =
+    args[0] === "--external" ? registeredReplication(args[2], metrics.next.gap) : null
+  const rows = external ? [external.observed] : fibulaStudy().withheld
+  const result = challengeForecasts(config.plans, rows)
+  const root = join(RUNS_DIRECTORY, "fibula-challenges")
+  mkdirSync(root, { recursive: true })
+  const dir = join(root, crypto.randomUUID())
+  mkdirSync(dir)
+  save(dir, "config.json", config)
+  save(dir, "manifest.json", {
+    commit: git("rev-parse", "HEAD"),
+    parent: manifest,
+    kind: external
+      ? "external comparison pending human review"
+      : "post hoc nearest-group comparison",
+    seed: null,
+  })
+  save(dir, "history.json", { rows, external })
+  save(dir, "metrics.json", result)
+  console.log(dir, encode(result))
+} else
+  throw new Error(
+    "Usage: bun run lab:bone [--replay folder | --challenge folder | --external folder dataset-id]",
+  )
 process.exit(0)
