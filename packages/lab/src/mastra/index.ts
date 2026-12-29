@@ -18,6 +18,7 @@ import {
 import { regenLabTools } from "../tools/mastra-tools.ts"
 import { benchmarkSweepWorkflow } from "../workflows/benchmark-sweep.ts"
 import { fibulaAgents, fibulaWorkflow } from "../workflows/fibula.ts"
+import { macrophageWorkflow, signalAgents } from "../workflows/macrophage.ts"
 import { remodelingAgents, remodelingWorkflow } from "../workflows/remodeling.ts"
 import { researchLoopWorkflow } from "../workflows/research-loop.ts"
 
@@ -39,8 +40,14 @@ export const labStorage = new LibSQLStore({
 })
 
 export const mastra = new Mastra({
-  agents: { ...researchAgents, ...fibulaAgents, ...remodelingAgents },
-  workflows: { remodelingWorkflow, fibulaWorkflow, researchLoopWorkflow, benchmarkSweepWorkflow },
+  agents: { ...researchAgents, ...fibulaAgents, ...remodelingAgents, ...signalAgents },
+  workflows: {
+    macrophageWorkflow,
+    remodelingWorkflow,
+    fibulaWorkflow,
+    researchLoopWorkflow,
+    benchmarkSweepWorkflow,
+  },
   tools: regenLabTools,
   scorers: constitutionScorers,
   storage: labStorage,

@@ -88,3 +88,10 @@ module = "pattern"
 statement = "Matrix remodeling contributes to skeletal integration while macrophage-dependent support for new tissue can act separately."
 status = "hypothesis"
 notes = "A distinction between formation and integration. No growth rule or clinical inference."
+
+[[assumption]]
+id = "A11-macrophage-signal"
+module = "trigger"
+statement = "A candidate macrophage-to-connective-tissue signal has sender-enriched ligand RNA and detectable receptor RNA in the receiving population during skeletal repair."
+status = "hypothesis"
+notes = "An exploratory screen for TGF-beta1, IGF-1 and PDGF-B. RNA does not establish secretion, activation or necessity. No change to growth or termination."
