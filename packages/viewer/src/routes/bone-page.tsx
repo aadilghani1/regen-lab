@@ -2,7 +2,7 @@ import { useState } from "react"
 import manifest from "../../../../docs/experiments/remodeling/manifest.json"
 import metrics from "../../../../docs/experiments/remodeling/metrics.json"
 
-const groups = { u: "Untreated", v: "Vehicle control", z: "Reduced resorption" } as const
+const groups = manifest.integration.groups
 const sourceStyle = "underline underline-offset-4 decoration-ink-muted"
 const signed = (n: number) => (n > 0 ? "+" : "") + n.toFixed(2)
 
