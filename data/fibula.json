@@ -1,0 +1,6 @@
+[
+  { "gap": 10, "bridged": 8, "limbs": 10 },
+  { "gap": 20, "bridged": 7, "limbs": 8 },
+  { "gap": 40, "bridged": 0, "limbs": 8 },
+  { "gap": 50, "bridged": 0, "limbs": 10 }
+]

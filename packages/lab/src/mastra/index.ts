@@ -17,6 +17,7 @@ import {
 } from "../scorers/index.ts"
 import { regenLabTools } from "../tools/mastra-tools.ts"
 import { benchmarkSweepWorkflow } from "../workflows/benchmark-sweep.ts"
+import { fibulaAgents, fibulaWorkflow } from "../workflows/fibula.ts"
 import { researchLoopWorkflow } from "../workflows/research-loop.ts"
 
 mkdirSync(dirname(LAB_STORAGE_PATH), { recursive: true })
@@ -37,8 +38,8 @@ export const labStorage = new LibSQLStore({
 })
 
 export const mastra = new Mastra({
-  agents: researchAgents,
-  workflows: { researchLoopWorkflow, benchmarkSweepWorkflow },
+  agents: { ...researchAgents, ...fibulaAgents },
+  workflows: { fibulaWorkflow, researchLoopWorkflow, benchmarkSweepWorkflow },
   tools: regenLabTools,
   scorers: constitutionScorers,
   storage: labStorage,

@@ -2,6 +2,7 @@ import { createSdkMcpServer, tool } from "@anthropic-ai/claude-agent-sdk"
 import { z } from "zod"
 import {
   auditEvidenceTool,
+  compareFibulaTool,
   getAssumptionTool,
   listFindingsTool,
   listNotesTool,
@@ -25,6 +26,7 @@ export const toClaudeTool = <Shape extends z.ZodRawShape>(spec: ToolSpec<Shape>)
   })
 
 const claudeTools = [
+  toClaudeTool(compareFibulaTool),
   toClaudeTool(listScenariosTool),
   toClaudeTool(runScenarioTool),
   toClaudeTool(sweepParameterTool),
@@ -44,6 +46,7 @@ export const regenMcpServer = createSdkMcpServer({
 })
 
 export const TOOL_IDS = [
+  compareFibulaTool.id,
   listScenariosTool.id,
   runScenarioTool.id,
   sweepParameterTool.id,

@@ -64,3 +64,13 @@ module = "pattern"
 statement = "When identity is reset, the blastema acts as one signalling compartment: every progenitor receives the mean shift."
 status = "hypothesis"
 params = ["model.cells.proximalSensitivity"]
+
+[[assumption]]
+id = "A8-fibula-gap-response"
+module = "pattern"
+statement = "In the axolotl fibula, a sharp transition in three-month skeletal bridging probability predicts intermediate gap groups better than gradual interpolation."
+status = "hypothesis"
+citations = [
+  { ref = "Chen X. et al. (2015) The Axolotl Fibula as a Model for the Induction of Regeneration across Large Segment Defects in Long Bones of the Extremities. PLOS ONE, Table 3.", doi = "10.1371/journal.pone.0130819", verified = false },
+]
+notes = "Retrospective prediction task only. No tissue growth rule or estimate of a biochemical mechanism."
