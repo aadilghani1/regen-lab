@@ -1,0 +1,115 @@
+{
+  "joinDifference": [1.1666666666666667, 1.0833333333333333],
+  "anatomy": {
+    "axNew": true,
+    "mouseNew": true,
+    "mouseWithoutMacrophages": false,
+    "axWorseJoin": true
+  },
+  "markers": {
+    "Mmp9": {
+      "day": 3,
+      "delta": 1.89806,
+      "direction": "higher",
+      "offsetCheck": ["higher", "higher", "higher"]
+    },
+    "Tgfb1": {
+      "day": 3,
+      "delta": -0.45257,
+      "direction": "unresolved",
+      "offsetCheck": ["unresolved", "unresolved", "unresolved"]
+    },
+    "Ctsk": {
+      "day": 7,
+      "delta": 0.92101,
+      "direction": "higher",
+      "offsetCheck": ["higher", "higher", "higher"]
+    },
+    "Acp5": {
+      "day": 7,
+      "delta": 2.12589,
+      "direction": "higher",
+      "offsetCheck": ["higher", "higher", "higher"]
+    },
+    "Dcstamp": {
+      "day": 7,
+      "delta": 3.37236,
+      "direction": "higher",
+      "offsetCheck": ["higher", "higher", "higher"]
+    },
+    "Runx2": {
+      "day": 14,
+      "delta": -0.33116,
+      "direction": "unresolved",
+      "offsetCheck": ["unresolved", "unresolved", "unresolved"]
+    },
+    "Sp7": {
+      "day": 14,
+      "delta": 1.50561,
+      "direction": "higher",
+      "offsetCheck": ["higher", "higher", "higher"]
+    },
+    "Bglap": {
+      "day": 14,
+      "delta": 1.12247,
+      "direction": "higher",
+      "offsetCheck": ["higher", "higher", "higher"]
+    }
+  },
+  "checks": {
+    "removal": {
+      "anatomy": {
+        "axNew": false,
+        "mouseNew": false,
+        "mouseWithoutMacrophages": true,
+        "axWorseJoin": true
+      },
+      "expression": {
+        "Mmp9": true,
+        "Tgfb1": null,
+        "Ctsk": true,
+        "Acp5": true,
+        "Dcstamp": true,
+        "Runx2": null,
+        "Sp7": true,
+        "Bglap": true
+      }
+    },
+    "coupling": {
+      "anatomy": {
+        "axNew": true,
+        "mouseNew": false,
+        "mouseWithoutMacrophages": true,
+        "axWorseJoin": true
+      },
+      "expression": {
+        "Mmp9": true,
+        "Tgfb1": null,
+        "Ctsk": true,
+        "Acp5": true,
+        "Dcstamp": true,
+        "Runx2": null,
+        "Sp7": true,
+        "Bglap": true
+      }
+    },
+    "rival": {
+      "anatomy": {
+        "axNew": false,
+        "mouseNew": false,
+        "mouseWithoutMacrophages": true,
+        "axWorseJoin": true
+      },
+      "expression": {
+        "Mmp9": true,
+        "Tgfb1": null,
+        "Ctsk": true,
+        "Acp5": true,
+        "Dcstamp": true,
+        "Runx2": null,
+        "Sp7": true,
+        "Bglap": false
+      }
+    }
+  }
+}
