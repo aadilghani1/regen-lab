@@ -19,16 +19,19 @@ import {
   WebGLRenderer,
 } from "three"
 import type { Frame } from "../simulation/protocol.ts"
+import {
+  CELL,
+  EMPTY_SCALE,
+  fractionOf,
+  type HeightLayer,
+  heightOf,
+  maximumOf,
+  scaleOf,
+  tintInto,
+} from "./limb-mapping.ts"
 import { type Mode, SURFACE, TISSUE } from "./palette.ts"
 
-const CELL = 1
-const EMPTY_SCALE = 0.0001
-const BASE_HEIGHT = 0.35
-const SIGNAL_HEIGHT = 2.6
-const PROGENITOR = 2
-const DIFFERENTIATED = 1
-
-export type HeightLayer = "distalGrowth" | "nerve" | "proximal" | "identity"
+export type { HeightLayer } from "./limb-mapping.ts"
 
 export interface LimbScene {
   readonly update: (frame: Frame, layer: HeightLayer, mode: Mode) => void
@@ -37,15 +40,6 @@ export interface LimbScene {
   readonly zoom: (delta: number) => void
   readonly render: () => void
   readonly dispose: () => void
-}
-
-const maximumOf = (values: Float32Array): number => {
-  let maximum = 0
-  for (let index = 0; index < values.length; index++) {
-    const value = values[index] ?? 0
-    if (value > maximum) maximum = value
-  }
-  return maximum
 }
 
 export const createLimbScene = (
@@ -118,9 +112,8 @@ export const createLimbScene = (
 
   const update = (frame: Frame, layer: HeightLayer, current: Mode) => {
     const values = frame[layer]
-    const scale = layer === "identity" ? 1 : maximumOf(values) || 1
+    const scale = scaleOf(layer, values)
     const nerveScale = maximumOf(frame.nerve) || 1
-    const lit = current === "dark"
     for (let index = 0; index < size; index++) {
       const kind = frame.kind[index] ?? 0
       if (kind === 0) {
@@ -130,17 +123,12 @@ export const createLimbScene = (
       }
       const column = index % width
       const row = Math.floor(index / width)
-      const signal = Math.min((values[index] ?? 0) / scale, 1)
-      const tall = BASE_HEIGHT + signal * SIGNAL_HEIGHT
+      const tall = heightOf(values[index] ?? 0, scale)
       matrix.makeScale(CELL, tall, CELL)
       matrix.setPosition(column - width / 2, tall / 2, row - height / 2)
       cells.setMatrixAt(index, matrix)
-      colour.copy(kind === PROGENITOR ? progenitor : differentiated)
-      const nerve = Math.min((frame.nerve[index] ?? 0) / nerveScale, 1)
-      if (kind === DIFFERENTIATED) {
-        colour.lerp(progenitor, Math.min(frame.identity[index] ?? 0, 1) * 0.35)
-      }
-      colour.offsetHSL(0, 0, (lit ? 0.12 : -0.06) * nerve)
+      const nerve = fractionOf(frame.nerve[index] ?? 0, nerveScale)
+      tintInto(colour, differentiated, progenitor, kind, frame.identity[index] ?? 0, nerve, current)
       cells.setColorAt(index, colour)
     }
     cells.instanceMatrix.needsUpdate = true
