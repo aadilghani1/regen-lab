@@ -23,6 +23,7 @@ jobs:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - run: bun run check
+      - run: python3 -m compileall -q scripts
       - run: python3 -B scripts/test_remodeling.py
       - run: python3 -B scripts/test_macrophages.py
       - run: bun run regen evidence check

@@ -1,10 +1,16 @@
 {
-  "commit": "f07b6f44c448b961434b03af1ca52feb504096b0",
+  "commit": "129746176ae894b4b12db3f3aba24ab1c1df1161",
   "seed": null,
   "runId": "608c2f43-162d-4359-9edd-ea7c85283c53",
   "discrepancies": [["Radius", "v3", 2, 3]],
   "integration": {
     "discrepancies": [["Radius", "v3", 2, 3]],
+    "groups": {
+      "u": "Untreated",
+      "v": "Vehicle control",
+      "z": "Reduced resorption (zoledronate)"
+    },
+    "day": 45,
     "reported": {
       "u": [0, 0.5, 0.5, 2.5, 2, 0],
       "v": [3, 1.5, 1.5, 1, 1.5, 2.5],

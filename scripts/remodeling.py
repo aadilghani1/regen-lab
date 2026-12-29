@@ -31,6 +31,9 @@ SOURCES = {
 }
 DAYS = {"Mmp9": 3, "Tgfb1": 3, "Ctsk": 7, "Acp5": 7, "Dcstamp": 7, "Runx2": 14, "Sp7": 14, "Bglap": 14}
 OBSERVED = {"axNew": True, "mouseNew": True, "mouseWithoutMacrophages": False}
+GROUPS = {"u": "Untreated", "v": "Vehicle control", "z": "Reduced resorption (zoledronate)"}
+INTEGRATION_DAY = 45
+PLATFORMS = {"c1": "Illumina HiSeq 2500 (GPL17021)", "c2": "Illumina HiSeq 4000 (GPL21103)"}
 
 
 def source(name, cache):
@@ -44,11 +47,14 @@ def source(name, cache):
 def integration(raw):
     scores = {}
     discrepancies = []
+    element = None
     for row in csv.reader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";"):
         sample = row[0].strip()
         if sample in ("Radius", "Ulna"):
             element = sample
         elif len(sample) == 2 and sample[0] in "uvz" and sample[1].isdigit():
+            if element is None:
+                raise ValueError("A score row appeared before any bone header")
             components = list(map(int, row[1:5]))
             total = int(row[5])
             key = (element, sample)
@@ -67,6 +73,8 @@ def integration(raw):
 
     return {
         "discrepancies": discrepancies,
+        "groups": GROUPS,
+        "day": INTEGRATION_DAY,
         **{label: {key: group(key, col) for key in "uvz"} for col, label in enumerate(["reported", "recounted"])},
     }
 
@@ -127,10 +135,21 @@ def classify(delta):
     return "unresolved" if abs(delta) < 0.5 else "higher" if delta > 0 else "lower"
 
 
+def spread(values):
+    return {
+        "n": len(values),
+        "mean": round(statistics.mean(values), 5),
+        "min": min(values),
+        "max": max(values),
+        "sd": round(statistics.stdev(values), 5) if len(values) > 1 else None,
+    }
+
+
 def score(history, ax, reg, nr):
     joins = [statistics.mean(ax[key]["z"]) - statistics.mean(ax[key]["v"]) for key in ("reported", "recounted")]
     if min(joins) <= 0 <= max(joins):
         raise ValueError("Inconsistent direction")
+    procedure = [statistics.mean(ax[key]["v"]) - statistics.mean(ax[key]["u"]) for key in ("reported", "recounted")]
     anatomy = dict(OBSERVED, axWorseJoin=joins[0] > 0)
     markers = {}
     for gene, day in DAYS.items():
@@ -155,6 +174,11 @@ def score(history, ax, reg, nr):
 
     return {
         "joinDifference": joins,
+        "procedureDifference": procedure,
+        "groupSpread": {
+            reading: {key: spread(ax[reading][key]) for key in "uvz"}
+            for reading in ("reported", "recounted")
+        },
         "anatomy": anatomy,
         "markers": markers,
         "checks": {key: verdicts(value["plan"]) for key, value in history.items()},
