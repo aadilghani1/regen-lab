@@ -76,6 +76,7 @@ The answers describe the model, not people. Their value is in pointing out which
 | **Benchmarks** | Five scenarios that must reproduce known observations: faithful regeneration, distal cut, denervation, proximal excess (duplication), and a no-termination negative control. |
 | **Evidence** | Every model rule is linked to citations or marked as a hypothesis in `evidence/assumptions.toml`. |
 | **Tools** | `regen` CLI: tracked runs, comparisons, parameter sweeps, literature search (Europe PMC), evidence checks. |
+| **Evals** | The Constitution as scorers, run over datasets built from the repository's own benchmark catalog and citation record. Deterministic wherever the rule is checkable. |
 | **Viewer** | Live simulation in the browser, benchmark comparison, replay of tracked runs, and lessons. |
 
 ## Quick start
@@ -94,6 +95,17 @@ bun run regen evidence check --show-unverified
 bun run dev:viewer                  # http://localhost:5173
 ```
 
+The research process itself runs on [Mastra](https://mastra.ai), with Claude Code as the agent runtime. No model API key is needed, and the deterministic checks need no model at all.
+
+```bash
+bun run lab:audit                   # Constitution audit: benchmarks, evidence registry, notes
+bun run lab:seed                    # build the eval datasets from this repository's records
+bun run lab:benchmarks              # score the benchmark dataset in a tracked experiment
+bun run lab:studio                  # Mastra Studio: agents, traces, datasets, experiments
+```
+
+See [packages/lab](packages/lab/README.md) for the agents, scorers and datasets.
+
 ## Repository map
 
 | Path | What |
@@ -101,6 +113,7 @@ bun run dev:viewer                  # http://localhost:5173
 | `packages/core` | The model: zero dependencies, no I/O |
 | `packages/scenarios` | Benchmark catalog (TOML), schema, and the Python golden reference |
 | `packages/research` | Effect services: literature, evidence, tracked runs |
+| `packages/lab` | The research process on Mastra: agents, workflows, tools, datasets, experiments and Constitution scorers ([ADR 0006](docs/adr/0006-mastra-research-layer.md)) |
 | `packages/cli` | The `regen` command |
 | `packages/viewer` | The browser app |
 | `evidence/` | Assumptions and their citations |

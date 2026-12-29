@@ -6,3 +6,5 @@ data/raw/
 *.tsbuildinfo
 .cache/research.sqlite
 packages/viewer/public/research-index.json
+.mastra/
+.lab/

@@ -7,10 +7,11 @@ packages/core        pure model: zero dependencies, no I/O
 packages/scenarios   TOML catalog + Zod schema → typed scenarios; golden reference outcomes
 packages/research    Effect services: literature search, evidence registry, scenario files, tracked runs
 packages/cli         `regen`: Effect CLI over research + core
+packages/lab         Mastra: agents, workflows, tools, datasets, experiments, Constitution scorers
 packages/viewer      Vite + React + TanStack; runs core in Web Workers
 ```
 
-Dependencies only point downward: `viewer → scenarios → core` and `cli → research → scenarios → core`. The viewer never imports `research`, because research needs Bun and the file system.
+Dependencies only point downward: `viewer → scenarios → core`, `cli → research → scenarios → core` and `lab → research → scenarios → core`. The viewer never imports `research`, because research needs Bun and the file system.
 
 ## The model (packages/core)
 
