@@ -2,7 +2,7 @@
 
 Date: 2026-12-29
 
-Status: accepted
+Status: superseded by [ADR 0009](0009-separate-judging-evidence-from-pressing-merge.md), after two further agent merges of evidence pull requests the same day
 
 ## Context
 
