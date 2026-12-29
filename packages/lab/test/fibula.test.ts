@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
 import {
+  bestOf,
   brier,
   challengeForecasts,
   compareForecasts,
@@ -66,6 +67,34 @@ describe("axolotl skeletal bridging", () => {
     const result = evaluateFibula({ ...plans, transition: fixture([1, 1, 1, 0.8, 0.59, 0.59, 0]) })
     expect(result.observed.best).toBe("tie")
     expect(() => compareForecasts(freezeForecasts(plans).grid, [])).toThrow()
+  })
+  test("decides the winner without assuming a runner-up exists", () => {
+    expect(bestOf([{ model: "only", loss: 0.3 }])).toBe("only")
+    expect(() => bestOf([])).toThrow("No models")
+    expect(
+      bestOf([
+        { model: "a", loss: 0.1 },
+        { model: "b", loss: 0.4 },
+      ]),
+    ).toBe("a")
+    expect(
+      bestOf([
+        { model: "a", loss: 0.1 },
+        { model: "b", loss: 0.1 },
+      ]),
+    ).toBe("tie")
+    expect(
+      bestOf([
+        { model: "a", loss: 0.1 },
+        { model: "b", loss: 0.1 + 1e-11 },
+      ]),
+    ).toBe("tie")
+    expect(
+      bestOf([
+        { model: "a", loss: 0.1 },
+        { model: "b", loss: 0.1 + 1e-9 },
+      ]),
+    ).toBe("a")
   })
   test("rejects invalid probabilities and indistinguishable competitors", () => {
     for (const transition of [

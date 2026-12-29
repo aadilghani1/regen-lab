@@ -102,6 +102,14 @@ const models = ["gradual", "transition", "pooled", "linear"] as const
 export const brier = ({ bridged, limbs }: Counts, p: number) =>
   (bridged * (1 - p) ** 2 + (limbs - bridged) * p ** 2) / limbs
 
+export const bestOf = <T extends { readonly model: string; readonly loss: number }>(
+  scores: readonly T[],
+) => {
+  const [first, second] = scores
+  if (!first) throw new Error("No models to compare")
+  return second && second.loss - first.loss < 1e-10 ? "tie" : first.model
+}
+
 export const compareForecasts = (
   grid: ReturnType<typeof forecastGrid>,
   rows: readonly Counts[],
@@ -121,7 +129,7 @@ export const compareForecasts = (
       return { model, groups, loss }
     })
     .toSorted((a, b) => a.loss - b.loss)
-  return { scores, best: scores[1].loss - scores[0].loss < 1e-10 ? "tie" : scores[0].model }
+  return { scores, best: bestOf(scores) }
 }
 
 export const evaluateFibula = (input: unknown) => {

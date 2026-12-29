@@ -61,6 +61,13 @@ SOURCES = {
     ),
 }
 
+DATASETS = {
+    **{n: f"gse143888-{n}" for n in ("m220", "m221", "m222", "m223", "g220", "g221", "g222", "g223")},
+    "fm": "gse292578-fm",
+    "fc": "gse292578-fc",
+    "fg292": "gse292578-fg292",
+}
+
 MACROPHAGE = ["C1qa", "C1qb", "C1qc", "Csf1r", "Adgre1", "Cd68", "Mpeg1", "Marco", "Mertk"]
 CONNECTIVE = ["Col1a1", "Col1a2", "Dcn", "Lum", "Prrx1"]
 C1Q = {"C1qa", "C1qb", "C1qc"}
@@ -215,6 +222,10 @@ def study_verdict(samples, ligand):
 
 def main():
     cache = Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "--record" else None
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from registry import linked
+
+    sources = linked(SOURCES, DATASETS)
     history = json.loads((DOC / "history.json").read_text())
     metrics = {"settings": {}, "digit": {}, "callus": {}, "perfusion": {}, "checks": {}}
 
@@ -288,7 +299,12 @@ def main():
             "config": config,
             "history": history,
             "metrics": metrics,
-            "manifest": {"commit": git("rev-parse", "HEAD"), "seed": None, "runId": history["runId"]},
+            "manifest": {
+                "commit": git("rev-parse", "HEAD"),
+                "seed": None,
+                "runId": history["runId"],
+                "sources": sources,
+            },
         }.items():
             (out / (key + ".json")).write_text(json.dumps(obj, indent=2) + "\n")
         print(out)

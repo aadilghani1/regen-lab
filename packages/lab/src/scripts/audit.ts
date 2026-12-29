@@ -37,7 +37,8 @@ for (const note of abstractOnly) {
 const blocking = disagreeing.length + evidence.issues.length
 
 console.log(
-  `\n${blocking === 0 ? "nothing blocks a merge today" : `${blocking} item(s) would block a merge`}`,
+  `\n${blocking === 0 ? "no automated check failed" : `${blocking} automated check(s) failed`}`,
 )
+console.log("this is not a review: a human reads the evidence and merges it (Article II.5)")
 
 process.exit(blocking === 0 ? 0 : 1)
