@@ -13,6 +13,15 @@ Each step ends on its completion criterion.
 5. **Run**: produce tracked runs across seeds with `bun run regen run|compare|sweep`. *Done when* the outcome holds across seeds, or the variance is reported.
 6. **Report**: write it up with `docs/templates/experiment-report.md`, citing run folders and the commit. *Done when* limitations and the evidence status of every assumption used are stated.
 
+## Running the workflow as a system
+
+`packages/lab` runs this workflow on Mastra, with Claude Code as the agent runtime: one agent per step, the Constitution as scorers, and datasets built from the repository's own records ([ADR 0006](docs/adr/0006-mastra-research-layer.md)). Use it, but it does not replace your judgement, and a scorer's verdict is not a merge approval.
+
+- `bun run lab:audit` before and after a change that touches a benchmark or the evidence registry. It reports what would block a merge today.
+- Agents reach the engine through tools, never by reasoning about what a run would produce. A result that is not a tracked run is not a result.
+- A new capability needs registering in **both** tool adapters (`src/tools/mastra-tools.ts` and `src/tools/claude-tools.ts`), or half the lab cannot see it.
+- The deterministic scorers run in `bun test`. Keep them deterministic: an eval that depends on a model's mood cannot pin a biological claim.
+
 ## Code rules
 
 - **No comments.** Names carry meaning; `docs/` carries the why. `bun run lint:comments` enforces this. Outside `packages/core`, a tool directive is allowed only with a GitHub issue link.
