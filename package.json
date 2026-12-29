@@ -26,12 +26,13 @@
     "lab:seed": "bun packages/lab/src/scripts/seed-datasets.ts",
     "lab:benchmarks": "bun packages/lab/src/scripts/run-benchmark-experiment.ts",
     "lab:audit": "bun packages/lab/src/scripts/audit.ts",
+    "lab:bone": "bun --no-env-file packages/lab/src/scripts/bone.ts",
     "lab:studio": "mastra dev -d packages/lab/src/mastra"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
     "@types/bun": "latest",
-    "fast-check": "^4.3.0",
+    "fast-check": "^5.0.1",
     "typescript": "^6.0.3"
   }
 }

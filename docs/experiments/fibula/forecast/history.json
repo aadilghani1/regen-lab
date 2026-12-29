@@ -1,0 +1,28 @@
+{
+  "gradual": {
+    "plan": {
+      "hypothesis": "With only two observed gaps (10%: 8/10 bridged, 50%: 0/10), a gradual decline is a hypothesis, not an established result. A possible biological reason is that a larger gap lowers the chance that tissue from the two stumps meets and forms skeletal or cartilage continuity within three months, so bridging probability falls smoothly with gap size. The probabilities below are an interpolation that keeps the 20 to 40 drop at 0.36, below the 0.40 limit.",
+      "falsifier": "Collect new bridging outcomes at gaps of 20, 30, and 40 with at least 30 limbs each. The gradual hypothesis is refuted if the observed bridged proportion at 20 minus that at 40 exceeds 0.40 with a 95% confidence interval entirely above 0.40, or if proportions at 20 and 30 are both at least 0.75 while 40 is at most 0.10, which would indicate a step. It would also be refuted if a logistic fit shows a significantly better fit for a step model than for a smooth slope.",
+      "alternative": "The relationship may be a sharp threshold rather than gradual: bridging stays high up to some intermediate gap and then collapses. The data would look the same with a step between 10% and 50%. Differences in animal size, age, cohort, or scoring of cartilage versus bone could also produce the pattern without gap size being the main driver. With 10 limbs per gap, the data cannot distinguish these explanations.",
+      "probabilities": [0.66, 0.55, 0.44, 0.34, 0.26, 0.19, 0.1]
+    },
+    "provenance": {
+      "models": ["claude-haiku-5-5", "claude-sonnet-5-5"],
+      "estimatedCostUsd": 0.014126900000000001
+    },
+    "prompt": "Predict probability of spontaneous skeletal bridging (including cartilage) at three months for an axolotl fibula. Gap is percent of fibula length. Data: [{\"gap\":10,\"limbs\":10,\"bridged\":8},{\"gap\":50,\"limbs\":10,\"bridged\":0}].\nPropose a gradual explanation. The probability decrease between 20 and 40 must be at most 0.40. Explain a possible biological reason and an alternative explanation without claiming causation. Specify a measurable refutation. No references or procedures.\nReturn exactly {\"hypothesis\":\"...\",\"alternative\":\"...\",\"falsifier\":\"...\",\"probabilities\":[...]} with seven nonincreasing probabilities in [0,1] ordered by gap 15, 20, 25, 30, 35, 40, 45. No markdown."
+  },
+  "transition": {
+    "plan": {
+      "hypothesis": "Hypothesis only, not a discovery: spontaneous bridging probability stays high up to a gap near 20-25% of fibula length, then falls steeply between about 25% and 35%, and is near zero by 40%. The observed 8/10 bridging at 10% and 0/10 at 50% fit this, but no data lie between them, so the transition location and steepness are assumed. One possible biological reason is a critical-size effect: beyond some gap length, the signals or cells arriving from the two stumps may no longer overlap enough to fill the gap with cartilage or bone, which would make bridging switch from likely to unlikely over a narrow range.",
+      "falsifier": "Test at least 15 limbs each at gaps of 20%, 30%, and 40% and score bridging at three months with the same criteria. The hypothesis is refuted if the observed bridging fraction at 20% minus that at 40% is 0.40 or less, or if the 95% confidence interval for this difference includes 0.40 or lower. It is also refuted if bridging at 40% is 0.35 or higher, or if bridging at 30% is not intermediate between the 20% and 40% values.",
+      "alternative": "The sharp drop may not reflect a true threshold in the fibula. The decline could be gradual, with the apparent abruptness arising from the two sampled gaps and small sample sizes (10 limbs each). Other possibilities are that the neighboring tibia acts as a mechanical scaffold or stabilizer whose effect varies with gap size, or that limb size, animal age, or scoring criteria differ between groups. These would be associations, not established causes.",
+      "probabilities": [0.75, 0.7, 0.55, 0.3, 0.12, 0.05, 0.01]
+    },
+    "provenance": {
+      "models": ["claude-haiku-5-5", "claude-sonnet-5-5"],
+      "estimatedCostUsd": 0.012265900000000001
+    },
+    "prompt": "Predict probability of spontaneous skeletal bridging (including cartilage) at three months for an axolotl fibula. Gap is percent of fibula length. Data: [{\"gap\":10,\"limbs\":10,\"bridged\":8},{\"gap\":50,\"limbs\":10,\"bridged\":0}].\nPropose an abrupt transition. The probability decrease between 20 and 40 must exceed 0.40. Explain a possible biological reason and an alternative explanation without claiming causation. Specify a measurable refutation. No references or procedures.\nReturn exactly {\"hypothesis\":\"...\",\"alternative\":\"...\",\"falsifier\":\"...\",\"probabilities\":[...]} with seven nonincreasing probabilities in [0,1] ordered by gap 15, 20, 25, 30, 35, 40, 45. No markdown."
+  }
+}

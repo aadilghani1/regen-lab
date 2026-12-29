@@ -71,13 +71,13 @@ export const evidenceAuditorAgent = new ClaudeSDKAgent({
   id: "evidence-auditor-agent",
   name: "Evidence auditor",
   description:
-    "Audits the evidence registry against Article II and reports what would block a merge.",
+    "Audits the evidence registry against Article II and reports which automated checks fail.",
   sdkOptions: sdkOptionsFor(
     `Your step is audit. Check the evidence registry against Article II.
 
 Run audit_evidence, then get_assumption on anything it flags, and verify_citation on citations that claim to be verified. A citation may be called verified only when a literature note records its DOI or PMID and the figure or section the finding appears in; a note written from an abstract alone does not meet that bar.
 
-Produce: the registry's counts by status; every structural issue; every citation that is not yet verified and what reading it would take; and a plain statement of what would block a merge today. You never mark anything verified yourself and you never merge evidence changes.`,
+Produce: the registry's counts by status; every structural issue; every citation that is not yet verified and what reading it would take; and a plain statement of which automated checks fail. A clean audit is not a merge approval. You never mark anything verified yourself and you never merge evidence changes.`,
     20,
   ),
 })

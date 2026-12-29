@@ -1,0 +1,70 @@
+{
+  "sources": {
+    "m220": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143888/suppl/GSM4276220_11dpa_BRI230_matrix.mtx.gz",
+      "db9d1afd2c664ebcd02013be4acd2522965d0b28ea32b22b040906809488504b"
+    ],
+    "m221": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143888/suppl/GSM4276221_12dpa_BRI074_matrix.mtx.gz",
+      "cc83c43c7210d5477e3954989118d9c507b3ddf6058ddfcef89dfd1f9766f796"
+    ],
+    "m222": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143888/suppl/GSM4276222_14dpa_BRI206_matrix.mtx.gz",
+      "ce1ec10fc2be95278e2f796d8a17232e5f4a823207f1c808fe0718e2b9702929"
+    ],
+    "m223": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143888/suppl/GSM4276223_17dpa_BRI231_matrix.mtx.gz",
+      "32a77fbcbfef01993565e44feeadc425602e714ddc3f55ee219adf758f67c75a"
+    ],
+    "g220": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143888/suppl/GSM4276220_11dpa_BRI230_genes.tsv.gz",
+      "56e4a2c5483a4ae0dfc86ee97abb25f8b69368670944f65e9d3ecfa582cbe4ed"
+    ],
+    "g221": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143888/suppl/GSM4276221_12dpa_BRI074_genes.tsv.gz",
+      "78940f67b5adaaee18b977a1035f805f1fc8f5096e17c0c5fbc1041ad5975327"
+    ],
+    "g222": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143888/suppl/GSM4276222_14dpa_BRI206_genes.tsv.gz",
+      "c84c24121da289c3f7c4bd9d80f9fb2d00349abaf2175da5b67a63b8202cb683"
+    ],
+    "g223": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143888/suppl/GSM4276223_17dpa_BRI231_genes.tsv.gz",
+      "648b8a4804c66a76d5159bf5bd506a97bcfb47b75747e3932ab3ea5eb3061bb1"
+    ],
+    "fm": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE292nnn/GSE292578/suppl/GSE292578_all_unfiltered_DGE.mtx.gz",
+      "1cff045aa9b79283f829818acb1199020518a42ac08bd255a171183d94e10452"
+    ],
+    "fc": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE292nnn/GSE292578/suppl/GSE292578_all_unfiltered_cell_metadata.csv.gz",
+      "22e22ed5b12c7c6ed5cf76ec2aecc80e90c231984470ff94c0e4764cfdfc4c80"
+    ],
+    "fg292": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE292nnn/GSE292578/suppl/GSE292578_all_unfiltered_genes.csv.gz",
+      "1ceebf0ca46e88933e15ce1174eb81db1c4138bc79c960afd54ac70e4de30d5c"
+    ]
+  },
+  "macrophageMarkers": [
+    "C1qa",
+    "C1qb",
+    "C1qc",
+    "Csf1r",
+    "Adgre1",
+    "Cd68",
+    "Mpeg1",
+    "Marco",
+    "Mertk"
+  ],
+  "connectiveMarkers": ["Col1a1", "Col1a2", "Dcn", "Lum", "Prrx1"],
+  "routes": {
+    "Tgfb1": ["Tgfbr1", "Tgfbr2"],
+    "Igf1": ["Igf1r"],
+    "Pdgfb": ["Pdgfrb"]
+  },
+  "minCounts": 500,
+  "minPopulation": 20,
+  "minPositive": 5,
+  "enrichment": 2.0,
+  "receptorFraction": 0.05
+}

@@ -1,0 +1,76 @@
+{
+  "commit": "c96935797683caeaa418da455cd70c5ff3fc17a6",
+  "runId": "608c2f43-162d-4359-9edd-ea7c85283c53",
+  "time": "2026-12-29T11:34:59.215Z",
+  "history": {
+    "removal": {
+      "prompt": "Why can bone regeneration fail? Consider removal of old mineralized matrix as a necessary source of regenerative signals. Propose your own specific mechanism. No protocols or interventions. Reason from the proposed mechanism only. No literature recall. Return only JSON with exactly these fields.\nhypothesis and falsifier each under 45 words.\nBooleans: axNew (new cartilage can appear beside an axolotl radius with zero measurable resorption), axWorseJoin (more joining defects with diminished resorption vs vehicle in axolotl), mouseNew (mouse digit bone volume recovers without detectable degradation when skin closes), mouseWithoutMacrophages (same recovery if macrophages are also missing).\nFor each mouse bulk RNA marker predict \"higher\" or \"lower\" log2 change from its own 0h baseline in regenerative vs nonregenerative digit tissue. Keys Mmp9 and Tgfb1 at day 3, Ctsk Acp5 Dcstamp at day 7, Runx2 Sp7 Bglap at day 14. Predictions are exploratory. No nested objects.",
+      "plan": {
+        "hypothesis": "Osteoclast/macrophage degradation of old mineralized matrix releases a matrix-embedded latent signal pool and exposes collagen surfaces, creating a threshold-crossing activation cue for progenitors. Without degradation, blastema activation stalls and bone fails to regenerate.",
+        "falsifier": "Robust progenitor activation and new bone or cartilage, matching controls, despite zero measurable matrix degradation and intact old mineralized matrix (including without macrophages), would falsify this mechanism.",
+        "axNew": false,
+        "axWorseJoin": true,
+        "mouseNew": false,
+        "mouseWithoutMacrophages": false,
+        "Mmp9": "higher",
+        "Tgfb1": "higher",
+        "Ctsk": "higher",
+        "Acp5": "higher",
+        "Dcstamp": "higher",
+        "Runx2": "higher",
+        "Sp7": "higher",
+        "Bglap": "higher"
+      },
+      "provenance": {
+        "models": ["claude-haiku-5-5", "claude-sonnet-5-5"],
+        "estimatedCostUsd": 0.017815
+      }
+    },
+    "coupling": {
+      "prompt": "Why can bone regeneration fail? Consider separate macrophage support of differentiation and osteoclast remodeling for integration. Propose your own specific mechanism. No protocols or interventions. Reason from the proposed mechanism only. No literature recall. Return only JSON with exactly these fields.\nhypothesis and falsifier each under 45 words.\nBooleans: axNew (new cartilage can appear beside an axolotl radius with zero measurable resorption), axWorseJoin (more joining defects with diminished resorption vs vehicle in axolotl), mouseNew (mouse digit bone volume recovers without detectable degradation when skin closes), mouseWithoutMacrophages (same recovery if macrophages are also missing).\nFor each mouse bulk RNA marker predict \"higher\" or \"lower\" log2 change from its own 0h baseline in regenerative vs nonregenerative digit tissue. Keys Mmp9 and Tgfb1 at day 3, Ctsk Acp5 Dcstamp at day 7, Runx2 Sp7 Bglap at day 14. Predictions are exploratory. No nested objects.",
+      "plan": {
+        "hypothesis": "Regeneration fails when macrophage-supported progenitor differentiation is uncoupled from osteoclast resorption: unresorbed, sealed stump matrix gives progenitors no remodeled, permissive interface, so tissue may form but cannot integrate or extend into the missing segment.",
+        "falsifier": "If resorption-deficient regenerative digits integrate normally with equal bone volume, or macrophage-depleted digits recover equally, and markers show no regenerative increases at the predicted days, this uncoupling mechanism is unsupported.",
+        "axNew": true,
+        "axWorseJoin": true,
+        "mouseNew": false,
+        "mouseWithoutMacrophages": false,
+        "Mmp9": "higher",
+        "Tgfb1": "higher",
+        "Ctsk": "higher",
+        "Acp5": "higher",
+        "Dcstamp": "higher",
+        "Runx2": "higher",
+        "Sp7": "higher",
+        "Bglap": "higher"
+      },
+      "provenance": {
+        "models": ["claude-haiku-5-5", "claude-sonnet-5-5"],
+        "estimatedCostUsd": 0.017324100000000002
+      }
+    },
+    "rival": {
+      "prompt": "Why can bone regeneration fail? Develop your own competing biochemical explanation involving progenitor state or matrix composition. Propose your own specific mechanism. No protocols or interventions. Reason from the proposed mechanism only. No literature recall. Return only JSON with exactly these fields.\nhypothesis and falsifier each under 45 words.\nBooleans: axNew (new cartilage can appear beside an axolotl radius with zero measurable resorption), axWorseJoin (more joining defects with diminished resorption vs vehicle in axolotl), mouseNew (mouse digit bone volume recovers without detectable degradation when skin closes), mouseWithoutMacrophages (same recovery if macrophages are also missing).\nFor each mouse bulk RNA marker predict \"higher\" or \"lower\" log2 change from its own 0h baseline in regenerative vs nonregenerative digit tissue. Keys Mmp9 and Tgfb1 at day 3, Ctsk Acp5 Dcstamp at day 7, Runx2 Sp7 Bglap at day 14. Predictions are exploratory. No nested objects.",
+      "plan": {
+        "hypothesis": "Regeneration fails when stump matrix stays densely mineralized and crosslinked, sequestering latent TGF-beta-like cues. Without local degradation, progenitors remain committed or quiescent, so dedifferentiation and expansion stall and closure yields scar-like repair.",
+        "falsifier": "Regeneration succeeding with undetectable matrix degradation and no release of matrix-bound cues, or failing despite robust degradation and early progenitor reversion, would contradict this hypothesis.",
+        "axNew": false,
+        "axWorseJoin": true,
+        "mouseNew": false,
+        "mouseWithoutMacrophages": false,
+        "Mmp9": "higher",
+        "Tgfb1": "higher",
+        "Ctsk": "higher",
+        "Acp5": "higher",
+        "Dcstamp": "higher",
+        "Runx2": "higher",
+        "Sp7": "higher",
+        "Bglap": "lower"
+      },
+      "provenance": {
+        "models": ["claude-haiku-5-5", "claude-sonnet-5-5"],
+        "estimatedCostUsd": 0.016192500000000002
+      }
+    }
+  }
+}

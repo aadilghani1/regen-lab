@@ -1,0 +1,1203 @@
+{
+  "settings": {
+    "primary": {
+      "threshold": 2,
+      "collapseC1q": false
+    },
+    "threeMarkers": {
+      "threshold": 3,
+      "collapseC1q": false
+    },
+    "c1qCollapsed": {
+      "threshold": 2,
+      "collapseC1q": true
+    }
+  },
+  "digit": {
+    "primary": {
+      "11dpa": {
+        "macrophages": 560,
+        "connective": 6339,
+        "doublets": 413,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 155.7687,
+            "otherCpm": 118.3796,
+            "ratio": 1.3158,
+            "positiveSenders": 265,
+            "receptorFraction": {
+              "Tgfbr1": 0.1731,
+              "Tgfbr2": 0.4373
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 97.9898,
+            "otherCpm": 292.0559,
+            "ratio": 0.3355,
+            "positiveSenders": 115,
+            "receptorFraction": {
+              "Igf1r": 0.4244
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 28.8894,
+            "otherCpm": 9.3176,
+            "ratio": 3.1005,
+            "positiveSenders": 59,
+            "receptorFraction": {
+              "Pdgfrb": 0.6581
+            },
+            "sourcePass": true,
+            "receptorPass": true,
+            "pass": true
+          }
+        }
+      },
+      "12dpa": {
+        "macrophages": 135,
+        "connective": 2799,
+        "doublets": 339,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 335.5183,
+            "otherCpm": 183.7095,
+            "ratio": 1.8264,
+            "positiveSenders": 88,
+            "receptorFraction": {
+              "Tgfbr1": 0.1783,
+              "Tgfbr2": 0.3473
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 98.5704,
+            "otherCpm": 256.7449,
+            "ratio": 0.3839,
+            "positiveSenders": 33,
+            "receptorFraction": {
+              "Igf1r": 0.2815
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 15.1647,
+            "otherCpm": 8.6822,
+            "ratio": 1.7466,
+            "positiveSenders": 7,
+            "receptorFraction": {
+              "Pdgfrb": 0.5598
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          }
+        }
+      },
+      "14dpa": {
+        "macrophages": 529,
+        "connective": 4717,
+        "doublets": 356,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 193.4764,
+            "otherCpm": 146.8683,
+            "ratio": 1.3173,
+            "positiveSenders": 358,
+            "receptorFraction": {
+              "Tgfbr1": 0.2461,
+              "Tgfbr2": 0.5101
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 109.2205,
+            "otherCpm": 240.9603,
+            "ratio": 0.4533,
+            "positiveSenders": 149,
+            "receptorFraction": {
+              "Igf1r": 0.4997
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 33.3663,
+            "otherCpm": 7.0168,
+            "ratio": 4.7552,
+            "positiveSenders": 98,
+            "receptorFraction": {
+              "Pdgfrb": 0.7501
+            },
+            "sourcePass": true,
+            "receptorPass": true,
+            "pass": true
+          }
+        }
+      },
+      "17dpa": {
+        "macrophages": 555,
+        "connective": 6779,
+        "doublets": 429,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 194.4991,
+            "otherCpm": 124.6902,
+            "ratio": 1.5599,
+            "positiveSenders": 344,
+            "receptorFraction": {
+              "Tgfbr1": 0.2258,
+              "Tgfbr2": 0.549
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 88.4373,
+            "otherCpm": 331.5963,
+            "ratio": 0.2667,
+            "positiveSenders": 127,
+            "receptorFraction": {
+              "Igf1r": 0.4954
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 24.5484,
+            "otherCpm": 24.2431,
+            "ratio": 1.0126,
+            "positiveSenders": 61,
+            "receptorFraction": {
+              "Pdgfrb": 0.6567
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          }
+        }
+      }
+    },
+    "threeMarkers": {
+      "11dpa": {
+        "macrophages": 700,
+        "connective": 6080,
+        "doublets": 154,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 177.9816,
+            "otherCpm": 118.179,
+            "ratio": 1.506,
+            "positiveSenders": 361,
+            "receptorFraction": {
+              "Tgfbr1": 0.175,
+              "Tgfbr2": 0.4479
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 117.7463,
+            "otherCpm": 288.7187,
+            "ratio": 0.4078,
+            "positiveSenders": 169,
+            "receptorFraction": {
+              "Igf1r": 0.4322
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 27.8475,
+            "otherCpm": 9.6306,
+            "ratio": 2.8916,
+            "positiveSenders": 75,
+            "receptorFraction": {
+              "Pdgfrb": 0.6854
+            },
+            "sourcePass": true,
+            "receptorPass": true,
+            "pass": true
+          }
+        }
+      },
+      "12dpa": {
+        "macrophages": 261,
+        "connective": 2686,
+        "doublets": 123,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 303.9191,
+            "otherCpm": 182.8767,
+            "ratio": 1.6619,
+            "positiveSenders": 193,
+            "receptorFraction": {
+              "Tgfbr1": 0.1843,
+              "Tgfbr2": 0.3593
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 129.6721,
+            "otherCpm": 251.5132,
+            "ratio": 0.5156,
+            "positiveSenders": 82,
+            "receptorFraction": {
+              "Igf1r": 0.2926
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 12.1568,
+            "otherCpm": 8.9084,
+            "ratio": 1.3646,
+            "positiveSenders": 13,
+            "receptorFraction": {
+              "Pdgfrb": 0.586
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          }
+        }
+      },
+      "14dpa": {
+        "macrophages": 612,
+        "connective": 4617,
+        "doublets": 108,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 217.4614,
+            "otherCpm": 145.0018,
+            "ratio": 1.4997,
+            "positiveSenders": 455,
+            "receptorFraction": {
+              "Tgfbr1": 0.2495,
+              "Tgfbr2": 0.5187
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 134.5416,
+            "otherCpm": 236.2676,
+            "ratio": 0.5694,
+            "positiveSenders": 212,
+            "receptorFraction": {
+              "Igf1r": 0.5096
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 27.64,
+            "otherCpm": 8.1355,
+            "ratio": 3.3975,
+            "positiveSenders": 102,
+            "receptorFraction": {
+              "Pdgfrb": 0.77
+            },
+            "sourcePass": true,
+            "receptorPass": true,
+            "pass": true
+          }
+        }
+      },
+      "17dpa": {
+        "macrophages": 670,
+        "connective": 6069,
+        "doublets": 136,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 197.5541,
+            "otherCpm": 125.2389,
+            "ratio": 1.5774,
+            "positiveSenders": 429,
+            "receptorFraction": {
+              "Tgfbr1": 0.2333,
+              "Tgfbr2": 0.577
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 109.5921,
+            "otherCpm": 327.8399,
+            "ratio": 0.3343,
+            "positiveSenders": 186,
+            "receptorFraction": {
+              "Igf1r": 0.5147
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 26.9174,
+            "otherCpm": 24.4842,
+            "ratio": 1.0994,
+            "positiveSenders": 81,
+            "receptorFraction": {
+              "Pdgfrb": 0.7229
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          }
+        }
+      }
+    },
+    "c1qCollapsed": {
+      "11dpa": {
+        "macrophages": 557,
+        "connective": 6344,
+        "doublets": 408,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 155.7219,
+            "otherCpm": 118.4272,
+            "ratio": 1.3149,
+            "positiveSenders": 264,
+            "receptorFraction": {
+              "Tgfbr1": 0.1732,
+              "Tgfbr2": 0.4374
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 98.2065,
+            "otherCpm": 291.9339,
+            "ratio": 0.3364,
+            "positiveSenders": 115,
+            "receptorFraction": {
+              "Igf1r": 0.4245
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 28.9533,
+            "otherCpm": 9.318,
+            "ratio": 3.1072,
+            "positiveSenders": 59,
+            "receptorFraction": {
+              "Pdgfrb": 0.6583
+            },
+            "sourcePass": true,
+            "receptorPass": true,
+            "pass": true
+          }
+        }
+      },
+      "12dpa": {
+        "macrophages": 133,
+        "connective": 2804,
+        "doublets": 334,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 337.3748,
+            "otherCpm": 183.4498,
+            "ratio": 1.8391,
+            "positiveSenders": 88,
+            "receptorFraction": {
+              "Tgfbr1": 0.1783,
+              "Tgfbr2": 0.3474
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 99.1158,
+            "otherCpm": 256.468,
+            "ratio": 0.3865,
+            "positiveSenders": 33,
+            "receptorFraction": {
+              "Igf1r": 0.2821
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 15.2486,
+            "otherCpm": 8.6632,
+            "ratio": 1.7602,
+            "positiveSenders": 7,
+            "receptorFraction": {
+              "Pdgfrb": 0.5588
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          }
+        }
+      },
+      "14dpa": {
+        "macrophages": 528,
+        "connective": 4718,
+        "doublets": 355,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 193.5242,
+            "otherCpm": 146.8569,
+            "ratio": 1.3178,
+            "positiveSenders": 358,
+            "receptorFraction": {
+              "Tgfbr1": 0.2461,
+              "Tgfbr2": 0.51
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 109.0074,
+            "otherCpm": 240.9583,
+            "ratio": 0.4524,
+            "positiveSenders": 148,
+            "receptorFraction": {
+              "Igf1r": 0.4996
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 33.3745,
+            "otherCpm": 7.0163,
+            "ratio": 4.7567,
+            "positiveSenders": 98,
+            "receptorFraction": {
+              "Pdgfrb": 0.7499
+            },
+            "sourcePass": true,
+            "receptorPass": true,
+            "pass": true
+          }
+        }
+      },
+      "17dpa": {
+        "macrophages": 552,
+        "connective": 6780,
+        "doublets": 428,
+        "evaluable": true,
+        "ligands": {
+          "Tgfb1": {
+            "senderCpm": 194.8898,
+            "otherCpm": 124.6783,
+            "ratio": 1.5631,
+            "positiveSenders": 344,
+            "receptorFraction": {
+              "Tgfbr1": 0.226,
+              "Tgfbr2": 0.549
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Igf1": {
+            "senderCpm": 88.6149,
+            "otherCpm": 331.5645,
+            "ratio": 0.2673,
+            "positiveSenders": 127,
+            "receptorFraction": {
+              "Igf1r": 0.4953
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          },
+          "Pdgfb": {
+            "senderCpm": 24.5977,
+            "otherCpm": 24.2408,
+            "ratio": 1.0147,
+            "positiveSenders": 61,
+            "receptorFraction": {
+              "Pdgfrb": 0.6566
+            },
+            "sourcePass": false,
+            "receptorPass": true,
+            "pass": false
+          }
+        }
+      }
+    }
+  },
+  "callus": {
+    "primary": {
+      "intact": {
+        "4": {
+          "macrophages": 109,
+          "connective": 505,
+          "doublets": 72,
+          "evaluable": true,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 90.6693,
+              "otherCpm": 55.9325,
+              "ratio": 1.6211,
+              "positiveSenders": 9,
+              "receptorFraction": {
+                "Tgfbr1": 0.1465,
+                "Tgfbr2": 0.1069
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Igf1": {
+              "senderCpm": 57.6986,
+              "otherCpm": 51.0451,
+              "ratio": 1.1303,
+              "positiveSenders": 5,
+              "receptorFraction": {
+                "Igf1r": 0.2257
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 8.2427,
+              "otherCpm": 57.0185,
+              "ratio": 0.1446,
+              "positiveSenders": 1,
+              "receptorFraction": {
+                "Pdgfrb": 0.1208
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        },
+        "7": {
+          "macrophages": 15,
+          "connective": 4072,
+          "doublets": 240,
+          "evaluable": false,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 0.0,
+              "otherCpm": 90.4147,
+              "ratio": 0.0,
+              "positiveSenders": 0,
+              "receptorFraction": {
+                "Tgfbr1": 0.2613,
+                "Tgfbr2": 0.3222
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Igf1": {
+              "senderCpm": 264.813,
+              "otherCpm": 301.798,
+              "ratio": 0.8775,
+              "positiveSenders": 3,
+              "receptorFraction": {
+                "Igf1r": 0.5361
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 66.2032,
+              "otherCpm": 24.8974,
+              "ratio": 2.659,
+              "positiveSenders": 1,
+              "receptorFraction": {
+                "Pdgfrb": 0.1456
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        }
+      },
+      "ischemic": {
+        "4": {
+          "macrophages": 135,
+          "connective": 440,
+          "doublets": 118,
+          "evaluable": true,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 115.8176,
+              "otherCpm": 52.1609,
+              "ratio": 2.2204,
+              "positiveSenders": 14,
+              "receptorFraction": {
+                "Tgfbr1": 0.125,
+                "Tgfbr2": 0.1182
+              },
+              "sourcePass": true,
+              "receptorPass": true,
+              "pass": true
+            },
+            "Igf1": {
+              "senderCpm": 54.861,
+              "otherCpm": 41.2435,
+              "ratio": 1.3302,
+              "positiveSenders": 7,
+              "receptorFraction": {
+                "Igf1r": 0.2364
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 67.0523,
+              "otherCpm": 42.4565,
+              "ratio": 1.5793,
+              "positiveSenders": 9,
+              "receptorFraction": {
+                "Pdgfrb": 0.1364
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        },
+        "7": {
+          "macrophages": 20,
+          "connective": 3152,
+          "doublets": 135,
+          "evaluable": true,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 154.7892,
+              "otherCpm": 54.2055,
+              "ratio": 2.8556,
+              "positiveSenders": 4,
+              "receptorFraction": {
+                "Tgfbr1": 0.1916,
+                "Tgfbr2": 0.2817
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Igf1": {
+              "senderCpm": 216.7048,
+              "otherCpm": 340.997,
+              "ratio": 0.6355,
+              "positiveSenders": 4,
+              "receptorFraction": {
+                "Igf1r": 0.4537
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 61.9157,
+              "otherCpm": 22.1247,
+              "ratio": 2.7985,
+              "positiveSenders": 2,
+              "receptorFraction": {
+                "Pdgfrb": 0.1761
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        }
+      }
+    },
+    "threeMarkers": {
+      "intact": {
+        "4": {
+          "macrophages": 56,
+          "connective": 124,
+          "doublets": 3,
+          "evaluable": true,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 59.8904,
+              "otherCpm": 58.4174,
+              "ratio": 1.0252,
+              "positiveSenders": 4,
+              "receptorFraction": {
+                "Tgfbr1": 0.1694,
+                "Tgfbr2": 0.1694
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Igf1": {
+              "senderCpm": 39.9269,
+              "otherCpm": 50.072,
+              "ratio": 0.7974,
+              "positiveSenders": 2,
+              "receptorFraction": {
+                "Igf1r": 0.2984
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 39.9269,
+              "otherCpm": 53.0174,
+              "ratio": 0.7531,
+              "positiveSenders": 3,
+              "receptorFraction": {
+                "Pdgfrb": 0.2339
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        },
+        "7": {
+          "macrophages": 31,
+          "connective": 2739,
+          "doublets": 43,
+          "evaluable": true,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 178.3238,
+              "otherCpm": 88.3052,
+              "ratio": 2.0194,
+              "positiveSenders": 8,
+              "receptorFraction": {
+                "Tgfbr1": 0.31,
+                "Tgfbr2": 0.4049
+              },
+              "sourcePass": true,
+              "receptorPass": true,
+              "pass": true
+            },
+            "Igf1": {
+              "senderCpm": 336.8338,
+              "otherCpm": 306.575,
+              "ratio": 1.0987,
+              "positiveSenders": 11,
+              "receptorFraction": {
+                "Igf1r": 0.6145
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 19.8138,
+              "otherCpm": 27.143,
+              "ratio": 0.73,
+              "positiveSenders": 1,
+              "receptorFraction": {
+                "Pdgfrb": 0.2001
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        }
+      },
+      "ischemic": {
+        "4": {
+          "macrophages": 83,
+          "connective": 114,
+          "doublets": 13,
+          "evaluable": true,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 75.0685,
+              "otherCpm": 56.2899,
+              "ratio": 1.3336,
+              "positiveSenders": 9,
+              "receptorFraction": {
+                "Tgfbr1": 0.1404,
+                "Tgfbr2": 0.1754
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Igf1": {
+              "senderCpm": 75.0685,
+              "otherCpm": 43.612,
+              "ratio": 1.7213,
+              "positiveSenders": 10,
+              "receptorFraction": {
+                "Igf1r": 0.2982
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 50.0457,
+              "otherCpm": 45.1333,
+              "ratio": 1.1088,
+              "positiveSenders": 6,
+              "receptorFraction": {
+                "Pdgfrb": 0.2632
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        },
+        "7": {
+          "macrophages": 35,
+          "connective": 1899,
+          "doublets": 15,
+          "evaluable": true,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 71.9033,
+              "otherCpm": 54.6175,
+              "ratio": 1.3165,
+              "positiveSenders": 6,
+              "receptorFraction": {
+                "Tgfbr1": 0.2343,
+                "Tgfbr2": 0.3623
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Igf1": {
+              "senderCpm": 164.3504,
+              "otherCpm": 330.5499,
+              "ratio": 0.4972,
+              "positiveSenders": 10,
+              "receptorFraction": {
+                "Igf1r": 0.5329
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 51.3595,
+              "otherCpm": 25.1595,
+              "ratio": 2.0414,
+              "positiveSenders": 2,
+              "receptorFraction": {
+                "Pdgfrb": 0.2354
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        }
+      }
+    },
+    "c1qCollapsed": {
+      "intact": {
+        "4": {
+          "macrophages": 99,
+          "connective": 511,
+          "doublets": 66,
+          "evaluable": true,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 96.8694,
+              "otherCpm": 55.464,
+              "ratio": 1.7465,
+              "positiveSenders": 9,
+              "receptorFraction": {
+                "Tgfbr1": 0.1468,
+                "Tgfbr2": 0.1057
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Igf1": {
+              "senderCpm": 61.6441,
+              "otherCpm": 51.1561,
+              "ratio": 1.205,
+              "positiveSenders": 5,
+              "receptorFraction": {
+                "Igf1r": 0.225
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 8.8063,
+              "otherCpm": 56.541,
+              "ratio": 0.1558,
+              "positiveSenders": 1,
+              "receptorFraction": {
+                "Pdgfrb": 0.1194
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        },
+        "7": {
+          "macrophages": 14,
+          "connective": 4074,
+          "doublets": 238,
+          "evaluable": false,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 0.0,
+              "otherCpm": 90.3935,
+              "ratio": 0.0,
+              "positiveSenders": 0,
+              "receptorFraction": {
+                "Tgfbr1": 0.2612,
+                "Tgfbr2": 0.322
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Igf1": {
+              "senderCpm": 275.4821,
+              "otherCpm": 301.7716,
+              "ratio": 0.9129,
+              "positiveSenders": 3,
+              "receptorFraction": {
+                "Igf1r": 0.5358
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 68.8705,
+              "otherCpm": 24.8916,
+              "ratio": 2.7668,
+              "positiveSenders": 1,
+              "receptorFraction": {
+                "Pdgfrb": 0.1456
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        }
+      },
+      "ischemic": {
+        "4": {
+          "macrophages": 124,
+          "connective": 454,
+          "doublets": 104,
+          "evaluable": true,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 116.0362,
+              "otherCpm": 52.9209,
+              "ratio": 2.1926,
+              "positiveSenders": 13,
+              "receptorFraction": {
+                "Tgfbr1": 0.1256,
+                "Tgfbr2": 0.1167
+              },
+              "sourcePass": true,
+              "receptorPass": true,
+              "pass": true
+            },
+            "Igf1": {
+              "senderCpm": 58.0181,
+              "otherCpm": 41.6232,
+              "ratio": 1.3939,
+              "positiveSenders": 7,
+              "receptorFraction": {
+                "Igf1r": 0.2291
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 70.911,
+              "otherCpm": 41.6232,
+              "ratio": 1.7036,
+              "positiveSenders": 9,
+              "receptorFraction": {
+                "Pdgfrb": 0.1344
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        },
+        "7": {
+          "macrophages": 20,
+          "connective": 3154,
+          "doublets": 133,
+          "evaluable": true,
+          "ligands": {
+            "Tgfb1": {
+              "senderCpm": 154.7892,
+              "otherCpm": 54.1822,
+              "ratio": 2.8568,
+              "positiveSenders": 4,
+              "receptorFraction": {
+                "Tgfbr1": 0.1918,
+                "Tgfbr2": 0.2815
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Igf1": {
+              "senderCpm": 216.7048,
+              "otherCpm": 341.3338,
+              "ratio": 0.6349,
+              "positiveSenders": 4,
+              "receptorFraction": {
+                "Igf1r": 0.4534
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            },
+            "Pdgfb": {
+              "senderCpm": 61.9157,
+              "otherCpm": 22.1843,
+              "ratio": 2.791,
+              "positiveSenders": 2,
+              "receptorFraction": {
+                "Pdgfrb": 0.1763
+              },
+              "sourcePass": false,
+              "receptorPass": true,
+              "pass": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "perfusion": {
+    "primary": {
+      "Tgfb1": false,
+      "Igf1": true,
+      "Pdgfb": false
+    },
+    "threeMarkers": {
+      "Tgfb1": false,
+      "Igf1": false,
+      "Pdgfb": false
+    },
+    "c1qCollapsed": {
+      "Tgfb1": false,
+      "Igf1": true,
+      "Pdgfb": false
+    }
+  },
+  "checks": {
+    "Tgfb1": {
+      "observed": {
+        "digit": false,
+        "callus": false,
+        "axolotl": null,
+        "perfusion": false
+      },
+      "predicted": {
+        "digit": true,
+        "callus": true,
+        "axolotl": true,
+        "perfusion": false
+      },
+      "correct": {
+        "digit": false,
+        "callus": false,
+        "axolotl": null,
+        "perfusion": true
+      }
+    },
+    "Igf1": {
+      "observed": {
+        "digit": false,
+        "callus": false,
+        "axolotl": null,
+        "perfusion": true
+      },
+      "predicted": {
+        "digit": true,
+        "callus": true,
+        "axolotl": false,
+        "perfusion": true
+      },
+      "correct": {
+        "digit": false,
+        "callus": false,
+        "axolotl": null,
+        "perfusion": true
+      }
+    },
+    "Pdgfb": {
+      "observed": {
+        "digit": false,
+        "callus": false,
+        "axolotl": null,
+        "perfusion": false
+      },
+      "predicted": {
+        "digit": true,
+        "callus": true,
+        "axolotl": false,
+        "perfusion": true
+      },
+      "correct": {
+        "digit": false,
+        "callus": false,
+        "axolotl": null,
+        "perfusion": false
+      }
+    }
+  }
+}

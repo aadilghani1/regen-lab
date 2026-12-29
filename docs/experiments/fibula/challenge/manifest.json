@@ -1,0 +1,14 @@
+{
+  "commit": "a170edff6014daa0c207d1da64cce29a9f94e153",
+  "parent": {
+    "commit": "fe3f9821d23e6ad0bfa07b8871dd7f23ad3f48bd",
+    "runId": "0492a45b-1af9-46a5-86c1-a30e6bb3013d",
+    "frozenAt": "2026-12-29T11:25:52.960Z",
+    "configSha256": "a7d49333e0865b5f426a5c0fb095ba8f4ad0b538510e1d00bf0d5aa19554ddfa",
+    "historySha256": "450b98d87782a05668e6eaa052667aa39a1c28aa0094923d22eb378d9c07ef5c",
+    "seed": null,
+    "scoring": "Exact per-limb Brier loss from archived predictions"
+  },
+  "kind": "post hoc nearest-group comparison",
+  "seed": null
+}

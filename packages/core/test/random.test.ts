@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import fc from "fast-check"
+import * as fc from "fast-check"
 import { counterRandom, RandomStream } from "../src/index.ts"
 
 const streams = fc.constantFrom(...Object.values(RandomStream))
