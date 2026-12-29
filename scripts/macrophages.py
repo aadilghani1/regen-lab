@@ -205,11 +205,6 @@ def read_callus(matrix, metadata, genes):
     return by_group, {c: totals[c] for c in keep}, names
 
 
-def majority(samples):
-    evaluable = [s for s in samples if s["evaluable"]]
-    return evaluable, len(evaluable) > 0
-
-
 def study_verdict(samples, ligand):
     evaluable = [s for s in samples.values() if s["evaluable"]]
     if not evaluable:
