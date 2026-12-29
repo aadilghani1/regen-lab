@@ -16,7 +16,7 @@
     "@regen-lab/core": "workspace:*",
     "@regen-lab/research": "workspace:*",
     "@regen-lab/scenarios": "workspace:*",
-    "effect": "4.1.5",
+    "effect": "4.2.2",
     "smol-toml": "^1.4.0",
     "zod": "^4.1.0"
   },
