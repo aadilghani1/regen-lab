@@ -13,11 +13,13 @@ export const BonePage = () => {
     <article className="mx-auto max-w-4xl space-y-8 pb-8">
       <header className="max-w-2xl space-y-3">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          New tissue can form and still fail to join.
+          In two studies, new tissue formed and still failed to join.
         </h1>
         <p className="text-ink-secondary">
-          Axolotls formed new cartilage even where old tissue remained. Mouse digits recovered bone
-          volume without detectable breakdown when the wound closed and macrophages remained.
+          Axolotls were reported to form new cartilage even where old tissue remained. Mouse digits
+          recovered bone volume without detectable breakdown when the wound closed and macrophages
+          remained, after a drug removed the cells that break bone down. These are readings of two
+          published experiments, not results of this model.
         </p>
       </header>
       <section className="rounded-xl border border-border bg-surface-1 p-5 sm:p-7 space-y-5">
@@ -85,22 +87,30 @@ export const BonePage = () => {
                 <div className="absolute left-[20%] h-full border-l border-ink-muted" />
                 <div
                   className={
-                    row.direction === "unresolved"
-                      ? "absolute top-1 h-4 bg-ink-muted"
-                      : "absolute top-1 h-4 bg-accent"
+                    row.detectionFloor
+                      ? "absolute top-1 h-4 bg-ink-muted/40 border border-dashed border-ink-muted"
+                      : row.direction === "unresolved"
+                        ? "absolute top-1 h-4 bg-ink-muted"
+                        : "absolute top-1 h-4 bg-accent"
                   }
                   style={{
-                    left: 20 + Math.min(row.delta, 0) * 20 + "%",
-                    width: Math.abs(row.delta) * 20 + "%",
+                    left: 20 + Math.max(Math.min(row.delta, 0), -1) * 20 + "%",
+                    width: Math.min(Math.abs(row.delta), 4) * 20 + "%",
                   }}
                 />
               </div>
-              <span className="text-right">{signed(row.delta)}</span>
+              <span className="text-right">
+                {signed(row.delta)}
+                {row.detectionFloor ? <span title="detection floor"> *</span> : null}
+              </span>
             </div>
           ))}
           <p className="text-sm text-ink-secondary">
-            Gray marks changes below the 0.5 cutoff in magnitude. Each group comes from a different
-            dataset, so technical differences could affect the result.
+            Gray marks changes below the 0.5 cutoff in magnitude. The two groups come from different
+            datasets sequenced on different instruments, a HiSeq 2500 and a HiSeq 4000, so the
+            platform cannot be separated from the group. Markers flagged as a detection floor were
+            never seen in one arm, so their size reflects the pseudocount rather than a measured
+            rise.
           </p>
           <div className="flex gap-4 text-sm">
             {["GSE130438", "GSE279540"].map((id) => (

@@ -8,3 +8,4 @@ data/raw/
 packages/viewer/public/research-index.json
 .mastra/
 .lab/
+__pycache__/
