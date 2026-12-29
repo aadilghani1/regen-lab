@@ -30,7 +30,7 @@
     "lab:studio": "mastra dev -d packages/lab/src/mastra"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@types/bun": "latest",
     "fast-check": "^4.3.0",
     "typescript": "^6.0.3"
