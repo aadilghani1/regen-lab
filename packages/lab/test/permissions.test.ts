@@ -47,7 +47,7 @@ describe("research agent permissions", () => {
     const result = await judge("Write")
     expect(result?.behavior).toBe("deny")
     if (result === null || result === undefined || result.behavior !== "deny") return
-    expect(result.message).toContain("Article II.5")
+    expect(result.message).toContain("Article II.6")
   })
 
   test("every permitted name is a regen tool or a read-only built-in", () => {

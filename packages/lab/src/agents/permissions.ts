@@ -22,5 +22,5 @@ export const denyUnlessPermitted: CanUseTool = async (toolName): Promise<Permiss
     ? { behavior: "allow" }
     : {
         behavior: "deny",
-        message: `${toolName} is not available to a research agent. The lab reads the repository and runs the engine through the regen tools, and it never writes. Article II.5 reserves evidence changes for a human.`,
+        message: `${toolName} is not available to a research agent. The lab reads the repository and runs the engine through the regen tools, and it never writes. Article II.6 reserves the judgement on evidence for a human.`,
       }

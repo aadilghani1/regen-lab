@@ -41,7 +41,7 @@ The agents run on `claude-sonnet-5-5` by default, pinned so a CLI upgrade cannot
 
 ## What the agents may do
 
-Each agent gets the ten regen tools plus `Read`, `Grep` and `Glob`. `Write`, `Edit`, `NotebookEdit`, `Bash`, `Task`, `WebFetch` and `WebSearch` are denied, so an agent reads the repository and runs the engine but never changes either: Article II.5 reserves evidence changes for a human.
+Each agent gets the ten regen tools plus `Read`, `Grep` and `Glob`. `Write`, `Edit`, `NotebookEdit`, `Bash`, `Task`, `WebFetch` and `WebSearch` are denied, so an agent reads the repository and runs the engine but never changes either: Article II.6 reserves the judgement on evidence for a human.
 
 `allowedTools` is **not** the control. It auto-approves, and a bare name there is approved before `canUseTool` runs, shadowing the callback. The policy lives in `src/agents/permissions.ts` and is enforced by `tools`, `disallowedTools` and `canUseTool` together, with `settingSources: []` so this machine's own Claude Code permissions cannot widen it. `test/permissions.test.ts` pins it.
 

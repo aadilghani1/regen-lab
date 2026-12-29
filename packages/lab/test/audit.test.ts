@@ -16,7 +16,7 @@ describe("audit wording", () => {
     const audit = readFileSync(join(repositoryRoot, sources[0]), "utf8")
     expect(audit).toContain("no automated check failed")
     expect(audit).toContain("this is not a review")
-    expect(audit).toContain("Article II.5")
+    expect(audit).toContain("Article II.6")
   })
 
   test("still exits non-zero when a check fails", () => {

@@ -18,8 +18,9 @@ We are building open, computational models of regeneration to learn what a regen
 2. A `supported` assumption cites at least one primary source. A citation stays `verified = false` until someone has read the source and written a note in `literature/notes/`.
 3. A `hypothesis` is a modelling choice to be tested. It is labelled as one everywhere it appears.
 4. Citations are never invented. If a source can't be found, the assumption becomes a `hypothesis`.
-5. An AI agent may set `verified = true` only in a pull request that adds a literature note recording the DOI or PMID and where in the paper the finding appears (figure or section), paraphrased. A human merges it; agents never merge evidence changes.
-6. `regen evidence check` passes on every commit.
+5. An AI agent may set `verified = true` only in a pull request that adds a literature note recording the DOI or PMID and where in the paper the finding appears (figure or section), paraphrased.
+6. An agent never decides that evidence is sound. A human reviews every evidence change and says so in writing. An agent may then carry out the merge, and records in the pull request who authorised it. Absent that authorisation, an agent does not merge an evidence change, and no instruction to "ship it" supplies it.
+7. `regen evidence check` passes on every commit.
 
 ## Article III: Models must be falsifiable
 
