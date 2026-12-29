@@ -6,6 +6,7 @@ import {
   createRouter,
 } from "@tanstack/react-router"
 import { AppShell } from "./routes/app-shell.tsx"
+import { BonePage } from "./routes/bone-page.tsx"
 import { ComparePage } from "./routes/compare-page.tsx"
 import { HomePage } from "./routes/home-page.tsx"
 import { LessonPage } from "./routes/lesson-page.tsx"
@@ -53,6 +54,7 @@ const replayRoute = createRoute({
 export const router = createRouter({
   routeTree: rootRoute.addChildren([
     homeRoute,
+    createRoute({ getParentRoute: () => rootRoute, path: "/bone", component: BonePage }),
     createRoute({ getParentRoute: () => rootRoute, path: "/research", component: ResearchPage }),
     scenarioRoute,
     lessonRoute,

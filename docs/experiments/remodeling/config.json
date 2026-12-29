@@ -1,0 +1,33 @@
+{
+  "sources": {
+    "axcsv": [
+      "https://cdn.elifesciences.org/articles/79966/elife-79966-fig4-data1-v2.csv",
+      "a8bf93630cbcd6fcdc71fce66e61438afc8d0b4bad46b7c59f5ef875adbf5574"
+    ],
+    "c1": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE130nnn/GSE130438/suppl/GSE130438_ExpectCounts_Raw.txt.gz",
+      "d5074ef8bc959e0bf3c4e0f6701bb37121ca463df2a69747fbaace296598c780"
+    ],
+    "c2": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE279nnn/GSE279540/suppl/GSE279540_Mouse_digit_ExpectCounts_.txt.gz",
+      "c75ecd77b321f2638154dd979dfa11d3bb931e18d4f55b659d16155b98716dff"
+    ]
+  },
+  "days": {
+    "Mmp9": 3,
+    "Tgfb1": 3,
+    "Ctsk": 7,
+    "Acp5": 7,
+    "Dcstamp": 7,
+    "Runx2": 14,
+    "Sp7": 14,
+    "Bglap": 14
+  },
+  "offsets": [0.5, 1, 2],
+  "margin": 0.5,
+  "phenotypes": {
+    "axNew": true,
+    "mouseNew": true,
+    "mouseWithoutMacrophages": false
+  }
+}

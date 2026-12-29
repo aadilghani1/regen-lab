@@ -95,9 +95,14 @@ bun run regen evidence check --show-unverified
 bun run dev:viewer                  # http://localhost:5173
 ```
 
+[Bone repair](docs/experiments/remodeling/report.md) compares three biochemical hypotheses against axolotl and mouse observations. Open **Bone repair** in the viewer for the data and sources.
+
+[First bone study](docs/experiments/fibula/report.md) compares two agent forecasts with measured axolotl fibula bridging. A simple nearest-group forecast scored best in a post hoc comparison. The prediction at a 35% gap remains open.
+
 The research process itself runs on [Mastra](https://mastra.ai), with Claude Code as the agent runtime. No model API key is needed, and the deterministic checks need no model at all.
 
 ```bash
+bun run lab:bone --replay docs/experiments/fibula/forecast  # replay the published-count comparison offline
 bun run lab:audit                   # Constitution audit: benchmarks, evidence registry, notes
 bun run lab:seed                    # build the eval datasets from this repository's records
 bun run lab:benchmarks              # score the benchmark dataset in a tracked experiment

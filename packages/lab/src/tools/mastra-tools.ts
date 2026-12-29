@@ -2,6 +2,7 @@ import { createTool } from "@mastra/core/tools"
 import { z } from "zod"
 import {
   auditEvidenceTool,
+  compareFibulaTool,
   getAssumptionTool,
   listFindingsTool,
   listNotesTool,
@@ -23,6 +24,7 @@ export const toMastraTool = <Shape extends z.ZodRawShape>(spec: ToolSpec<Shape>)
   })
 
 export const regenLabTools = {
+  compare_fibula: toMastraTool(compareFibulaTool),
   list_scenarios: toMastraTool(listScenariosTool),
   run_scenario: toMastraTool(runScenarioTool),
   sweep_parameter: toMastraTool(sweepParameterTool),

@@ -251,13 +251,26 @@ describe("constitution verdict", () => {
   })
 
   test("a heuristic scorer is held to a threshold, not perfection", () => {
-    expect(meetsConstitution([{ scorer: "hedged-claims", score: 0.9, reason: "" }])).toBe(true)
-    expect(meetsConstitution([{ scorer: "hedged-claims", score: 0.5, reason: "" }])).toBe(false)
+    expect(
+      meetsConstitution([
+        { scorer: "citation-grounding", score: 1, reason: "" },
+        { scorer: "hedged-claims", score: 0.9, reason: "" },
+      ]),
+    ).toBe(true)
+    expect(
+      meetsConstitution([
+        { scorer: "citation-grounding", score: 1, reason: "" },
+        { scorer: "hedged-claims", score: 0.5, reason: "" },
+      ]),
+    ).toBe(false)
   })
 
   test("a scorer that found nothing to judge does not block", () => {
-    expect(meetsConstitution([{ scorer: "termination-shipped", score: null, reason: "" }])).toBe(
-      true,
-    )
+    expect(
+      meetsConstitution([
+        { scorer: "citation-grounding", score: 1, reason: "" },
+        { scorer: "termination-shipped", score: null, reason: "" },
+      ]),
+    ).toBe(true)
   })
 })

@@ -1,1 +1,7 @@
-# Dataset registry. See data/README.md for the schema. No entries yet: roadmap M5.
+[[dataset]]
+id = "fibula"
+description = "Chen et al. 2015, Table 3. Untreated axolotl fibula, three months. Gap as percent of length, regenerated limb count and total limbs. Transcribed subset."
+source_url = "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0130819"
+accession = "10.1371/journal.pone.0130819.t003"
+license = "CC BY"
+sha256 = "33e846217de0e7aee90665c701e24d17ad6d32a2e572241eee73deea87ea4a0c"
