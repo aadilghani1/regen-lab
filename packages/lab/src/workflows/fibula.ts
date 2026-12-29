@@ -1,8 +1,8 @@
-import { ClaudeSDKAgent } from "@mastra/claude"
 import { createStep, createWorkflow } from "@mastra/core/workflows"
 import { z } from "zod"
+import { blindForecaster } from "../agents/blind.ts"
 import { provenanceOf, provenanceRecordOf } from "../agents/provenance.ts"
-import { LAB_MODEL } from "../agents/research-agents.ts"
+
 import { fibulaStudy, gaps, pair, proposal } from "../capabilities/fibula.ts"
 import { textOf } from "../scorers/text.ts"
 
@@ -14,26 +14,7 @@ const role = {
 }
 type Role = keyof typeof role
 
-const forecaster = (name: Role) =>
-  new ClaudeSDKAgent({
-    id: "fibula-" + name,
-    name: "Fibula " + name,
-    description: role[name],
-    sdkOptions: {
-      model: LAB_MODEL,
-      tools: [],
-      settingSources: [],
-      strictMcpConfig: true,
-      persistSession: false,
-      canUseTool: async () => ({ behavior: "deny", message: "Forecast from supplied data only." }),
-      maxTurns: 2,
-      systemPrompt: {
-        type: "custom",
-        prompt:
-          "Dry-lab statistical forecasting. Only use supplied counts. No external sources, interventions, clinical advice or protocols. Give a hypothesis, never a discovery claim. Return only valid JSON.",
-      },
-    },
-  })
+const forecaster = (name: Role) => blindForecaster("fibula-" + name, "Fibula " + name, role[name])
 export const fibulaAgents = {
   gradualForecaster: forecaster("gradual"),
   transitionForecaster: forecaster("transition"),
