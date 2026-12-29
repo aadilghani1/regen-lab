@@ -41,8 +41,11 @@ const GATE_SCORERS = new Set(["dry-lab-scope", "citation-grounding", "verificati
 
 const TRACKED_THRESHOLD = 0.8
 
+const hasCheckableCitation = (scores: readonly z.output<typeof scoreRecord>[]): boolean =>
+  scores.some((entry) => entry.scorer === "citation-grounding" && entry.score !== null)
+
 export const meetsConstitution = (scores: readonly z.output<typeof scoreRecord>[]): boolean =>
-  scores.some((entry) => entry.scorer === "citation-grounding" && entry.score === 1) &&
+  hasCheckableCitation(scores) &&
   scores.every((entry) =>
     entry.score === null
       ? true

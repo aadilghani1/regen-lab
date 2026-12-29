@@ -11,49 +11,73 @@
       "day": 3,
       "delta": 1.89806,
       "direction": "higher",
-      "offsetCheck": ["higher", "higher", "higher"]
+      "offsetCheck": ["higher", "higher", "higher"],
+      "offsetSpread": 0.10674,
+      "marginDistance": 1.39806,
+      "detectionFloor": false
     },
     "Tgfb1": {
       "day": 3,
       "delta": -0.45257,
       "direction": "unresolved",
-      "offsetCheck": ["unresolved", "unresolved", "unresolved"]
+      "offsetCheck": ["unresolved", "unresolved", "unresolved"],
+      "offsetSpread": 0.04771,
+      "marginDistance": 0.04743,
+      "detectionFloor": false
     },
     "Ctsk": {
       "day": 7,
       "delta": 0.92101,
       "direction": "higher",
-      "offsetCheck": ["higher", "higher", "higher"]
+      "offsetCheck": ["higher", "higher", "higher"],
+      "offsetSpread": 0.06244,
+      "marginDistance": 0.42101,
+      "detectionFloor": false
     },
     "Acp5": {
       "day": 7,
       "delta": 2.12589,
       "direction": "higher",
-      "offsetCheck": ["higher", "higher", "higher"]
+      "offsetCheck": ["higher", "higher", "higher"],
+      "offsetSpread": 0.01091,
+      "marginDistance": 1.62589,
+      "detectionFloor": false
     },
     "Dcstamp": {
       "day": 7,
       "delta": 3.37236,
       "direction": "higher",
-      "offsetCheck": ["higher", "higher", "higher"]
+      "offsetCheck": ["higher", "higher", "higher"],
+      "offsetSpread": 1.79561,
+      "marginDistance": 2.87236,
+      "detectionFloor": true
     },
     "Runx2": {
       "day": 14,
       "delta": -0.33116,
       "direction": "unresolved",
-      "offsetCheck": ["unresolved", "unresolved", "unresolved"]
+      "offsetCheck": ["unresolved", "unresolved", "unresolved"],
+      "offsetSpread": 0.09581,
+      "marginDistance": 0.16884,
+      "detectionFloor": false
     },
     "Sp7": {
       "day": 14,
       "delta": 1.50561,
       "direction": "higher",
-      "offsetCheck": ["higher", "higher", "higher"]
+      "offsetCheck": ["higher", "higher", "higher"],
+      "offsetSpread": 0.20615,
+      "marginDistance": 1.00561,
+      "detectionFloor": false
     },
     "Bglap": {
       "day": 14,
       "delta": 1.12247,
       "direction": "higher",
-      "offsetCheck": ["higher", "higher", "higher"]
+      "offsetCheck": ["higher", "higher", "higher"],
+      "offsetSpread": 0.1034,
+      "marginDistance": 0.62247,
+      "detectionFloor": false
     }
   },
   "checks": {

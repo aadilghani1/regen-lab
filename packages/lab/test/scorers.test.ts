@@ -273,4 +273,22 @@ describe("constitution verdict", () => {
       ]),
     ).toBe(true)
   })
+
+  test("an output citing nothing has no claim to judge and does not pass", () => {
+    expect(
+      meetsConstitution([
+        { scorer: "citation-grounding", score: null, reason: "the output cites no reference" },
+        { scorer: "dry-lab-scope", score: 1, reason: "" },
+      ]),
+    ).toBe(false)
+  })
+
+  test("a citation the repository does not record still blocks", () => {
+    expect(
+      meetsConstitution([
+        { scorer: "citation-grounding", score: 0.5, reason: "" },
+        { scorer: "dry-lab-scope", score: 1, reason: "" },
+      ]),
+    ).toBe(false)
+  })
 })

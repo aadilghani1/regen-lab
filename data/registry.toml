@@ -93,3 +93,27 @@ source_url = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE292nnn/GSE292578/suppl/
 accession = "GSE292578"
 license = "Not stated by NCBI GEO"
 sha256 = "1ceebf0ca46e88933e15ce1174eb81db1c4138bc79c960afd54ac70e4de30d5c"
+
+[[dataset]]
+id = "remodeling-axcsv"
+description = "Riquelme-Guzmán et al. 2022, eLife, Figure 4 source data 1. Paired axolotl radius and ulna integration scores."
+source_url = "https://cdn.elifesciences.org/articles/79966/elife-79966-fig4-data1-v2.csv"
+accession = "10.7554/eLife.79966"
+license = "CC BY 4.0"
+sha256 = "a8bf93630cbcd6fcdc71fce66e61438afc8d0b4bad46b7c59f5ef875adbf5574"
+
+[[dataset]]
+id = "remodeling-c1"
+description = "Mouse digit wound bed RSEM expected counts, regenerative arm at or below 33 percent amputation. Illumina HiSeq 2500, GPL17021."
+source_url = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE130nnn/GSE130438/suppl/GSE130438_ExpectCounts_Raw.txt.gz"
+accession = "GSE130438"
+license = "Not stated by NCBI GEO"
+sha256 = "d5074ef8bc959e0bf3c4e0f6701bb37121ca463df2a69747fbaace296598c780"
+
+[[dataset]]
+id = "remodeling-c2"
+description = "Mouse digit wound bed RSEM expected counts, nonregenerative arm above 34 percent amputation, with Medium_ and in-vitro macrophage samples excluded by prefix. Illumina HiSeq 4000, GPL21103."
+source_url = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE279nnn/GSE279540/suppl/GSE279540_Mouse_digit_ExpectCounts_.txt.gz"
+accession = "GSE279540"
+license = "Not stated by NCBI GEO"
+sha256 = "c75ecd77b321f2638154dd979dfa11d3bb931e18d4f55b659d16155b98716dff"

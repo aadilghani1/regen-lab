@@ -1,5 +1,5 @@
 {
-  "commit": "03aec13fa741c523e628fbbf092a7784645aa71d",
+  "commit": "f07b6f44c448b961434b03af1ca52feb504096b0",
   "seed": null,
   "runId": "608c2f43-162d-4359-9edd-ea7c85283c53",
   "discrepancies": [["Radius", "v3", 2, 3]],
@@ -25,5 +25,51 @@
     "Runx2": [3, 3, 3, 3],
     "Sp7": [3, 3, 3, 3],
     "Bglap": [3, 3, 3, 3]
+  },
+  "replication": {
+    "Reg": {
+      "0h": {
+        "libraries": 3,
+        "digits": ["Amp.11_R1", "Amp.13_L1", "Amp.19_R1"],
+        "animals": ["Amp.11", "Amp.13", "Amp.19"]
+      },
+      "14d": {
+        "libraries": 3,
+        "digits": ["Amp.14_R1", "Amp.42_L1", "Amp.42_L2"],
+        "animals": ["Amp.14", "Amp.42"]
+      },
+      "3d": {
+        "libraries": 3,
+        "digits": ["Amp.21_L1", "Amp.23_R1", "Amp.24_L1"],
+        "animals": ["Amp.21", "Amp.23", "Amp.24"]
+      },
+      "7d": {
+        "libraries": 6,
+        "digits": ["Amp.16_L1", "Amp.16_M00", "Amp.19_L1", "Amp.23_R1", "Amp.24_M00", "Amp.26_R2"],
+        "animals": ["Amp.16", "Amp.19", "Amp.23", "Amp.24", "Amp.26"]
+      }
+    },
+    "NR": {
+      "0h": {
+        "libraries": 3,
+        "digits": ["Amp.62_R1", "Amp.75_L1"],
+        "animals": ["Amp.62", "Amp.75"]
+      },
+      "14d": {
+        "libraries": 3,
+        "digits": ["Amp.63_R1", "Amp.77_L2", "Amp.80_L1"],
+        "animals": ["Amp.63", "Amp.77", "Amp.80"]
+      },
+      "3d": {
+        "libraries": 3,
+        "digits": ["Amp.68_R1", "Amp.69_L1", "Amp.70_L1"],
+        "animals": ["Amp.68", "Amp.69", "Amp.70"]
+      },
+      "7d": {
+        "libraries": 5,
+        "digits": ["Amp.63_L1", "Amp.65_R1", "Amp.72_R2", "Amp.73_M00", "Amp.75_M00"],
+        "animals": ["Amp.63", "Amp.65", "Amp.72", "Amp.73", "Amp.75"]
+      }
+    }
   }
 }
