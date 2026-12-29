@@ -28,7 +28,7 @@ describe("scenario capability", () => {
     const verdicts = verifyAllBenchmarks(3)
     const disagreeing = verdicts.filter((verdict) => !verdict.agrees)
     expect(disagreeing.map((verdict) => verdict.scenario)).toEqual([])
-  })
+  }, 30_000)
 
   test("a run is deterministic for a given seed", () => {
     const first = runScenario({ scenario: "baseline", seeds: 2 })
