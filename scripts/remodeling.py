@@ -99,9 +99,28 @@ def mouse(raw, group):
     return {gene: [samples(gene, "0h"), samples(gene, str(day) + "d")] for gene, day in DAYS.items()}
 
 
+def libraries(raw, group):
+    names = next(csv.reader(io.StringIO(gzip.decompress(raw).decode()), delimiter="\t"))[2:]
+    found = {}
+    for time in sorted({str(day) + "d" for day in DAYS.values()} | {"0h"}):
+        prefix = group + "_" + time + "_"
+        tagged = [name[len(prefix) :] for name in names if name.startswith(prefix)]
+        digits = sorted({".".join(tag.split(".")[:2]) for tag in tagged})
+        found[time] = {
+            "libraries": len(tagged),
+            "digits": digits,
+            "animals": sorted({digit.split("_")[0] for digit in digits}),
+        }
+    return found
+
+
 def change(pair, offset):
     base, late = map(statistics.median, pair)
     return math.log2((late + offset) / (base + offset))
+
+
+def floored(pair, other):
+    return min(statistics.median(values) for values in [*pair, *other]) == 0
 
 
 def classify(delta):
@@ -121,6 +140,9 @@ def score(history, ax, reg, nr):
             "delta": round(deltas[1], 5),
             "direction": classify(deltas[1]),
             "offsetCheck": [classify(d) for d in deltas],
+            "offsetSpread": round(max(deltas) - min(deltas), 5),
+            "marginDistance": round(abs(abs(deltas[1]) - 0.5), 5),
+            "detectionFloor": floored(reg[gene], nr[gene]),
         }
 
     def verdicts(plan):
@@ -167,6 +189,10 @@ def main():
                 "discrepancies": ax["discrepancies"],
                 "integration": ax,
                 "samples": {g: [len(v) for v in reg[g] + nr[g]] for g in DAYS},
+                "replication": {
+                    "Reg": libraries(source("c1", cache), "Reg"),
+                    "NR": libraries(source("c2", cache), "NR"),
+                },
             },
         }.items():
             (out / (key + ".json")).write_text(json.dumps(obj, indent=2) + "\n")
