@@ -66,7 +66,38 @@ status = "hypothesis"
 params = ["model.cells.proximalSensitivity"]
 
 [[assumption]]
-id = "A8-positional-interaction"
+id = "A8-fibula-gap-response"
+module = "pattern"
+statement = "In the axolotl fibula, a sharp transition in three-month skeletal bridging probability predicts intermediate gap groups better than gradual interpolation."
+status = "hypothesis"
+citations = [
+  { ref = "Chen X. et al. (2015) The Axolotl Fibula as a Model for the Induction of Regeneration across Large Segment Defects in Long Bones of the Extremities. PLOS ONE, Table 3.", doi = "10.1371/journal.pone.0130819", verified = false },
+]
+notes = "Retrospective prediction task only. No tissue growth rule or estimate of a biochemical mechanism."
+
+[[assumption]]
+id = "A9-matrix-requirement"
+module = "trigger"
+statement = "Removal of existing skeletal matrix is obligatory for new skeletal formation."
+status = "hypothesis"
+notes = "Competing prediction only. Compare local resorption and new tissue in separate systems."
+
+[[assumption]]
+id = "A10-integration"
+module = "pattern"
+statement = "Matrix remodeling contributes to skeletal integration while macrophage-dependent support for new tissue can act separately."
+status = "hypothesis"
+notes = "A distinction between formation and integration. No growth rule or clinical inference."
+
+[[assumption]]
+id = "A11-macrophage-signal"
+module = "trigger"
+statement = "A candidate macrophage-to-connective-tissue signal has sender-enriched ligand RNA and detectable receptor RNA in the receiving population during skeletal repair."
+status = "hypothesis"
+notes = "An exploratory screen for TGF-beta1, IGF-1 and PDGF-B. RNA does not establish secretion, activation or necessity. No change to growth or termination."
+
+[[assumption]]
+id = "A12-positional-interaction"
 module = "pattern"
 statement = "In this model the initial wound can signal in anterior-only tissue. Continued distal signal production after wound closure requires both positional identities."
 status = "hypothesis"

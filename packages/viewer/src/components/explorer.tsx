@@ -9,6 +9,7 @@ import {
 } from "../simulation/explore.ts"
 import { useSimulation } from "../simulation/use-simulation.ts"
 import { LatticePanels } from "./lattice-panels.tsx"
+import { LimbView } from "./limb-view.tsx"
 import { OutcomeBadge } from "./outcome-badge.tsx"
 import { Button } from "./ui/button.tsx"
 import { Card } from "./ui/card.tsx"
@@ -103,6 +104,7 @@ export const Explorer = ({
     [scenario.model, level, denervate, proximal, termination, seed],
   )
   const [panels, setPanels] = useState<readonly Panel[]>(DEFAULT_PANELS)
+  const [spatial, setSpatial] = useState(false)
   const { view, play, pause, stepOnce, reset } = useSimulation(
     parameters,
     search.speed ?? DEFAULT_SPEED,
@@ -148,6 +150,25 @@ export const Explorer = ({
             </span>
           </Card>
         )}
+        <Card className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="text-sm font-semibold">Spatial view</h3>
+            <Button
+              variant={spatial ? "primary" : "secondary"}
+              className="h-7 text-xs"
+              aria-pressed={spatial}
+              onClick={() => setSpatial(!spatial)}
+            >
+              {spatial ? "Hide 3D" : "Show 3D"}
+            </Button>
+          </div>
+          {spatial &&
+            (view.frame ? (
+              <LimbView parameters={parameters} frame={view.frame} />
+            ) : (
+              <p className="text-sm text-ink-muted">Preparing the intact limb…</p>
+            ))}
+        </Card>
         <Card className="flex flex-col gap-3">
           <fieldset className="flex flex-wrap gap-2">
             <legend className="sr-only">Visible layers</legend>

@@ -1,6 +1,7 @@
 import { europePmcSearchUrl, papersFromEuropePmc } from "@regen-lab/research"
 import { z } from "zod"
 import { assumptionById, auditEvidence, loadAssumptions } from "../capabilities/evidence.ts"
+import { evaluateFibula, proposal } from "../capabilities/fibula.ts"
 import { loadFindings, loadNotes, verifyCitation } from "../capabilities/literature.ts"
 import {
   runScenario,
@@ -139,4 +140,12 @@ export const searchLiteratureTool = spec({
       ? { ok: false, issue: "Europe PMC returned an unexpected shape" }
       : { ok: true, papers }
   },
+})
+
+export const compareFibulaTool = spec({
+  id: "compare_fibula",
+  description:
+    "Retrospective only. Score two rival bridging forecasts at 20% and 40% against Chen Table 3. Use lab:bone for tracked predictions. Never establishes discovery.",
+  shape: { gradual: proposal, transition: proposal },
+  run: async (input) => evaluateFibula(input),
 })

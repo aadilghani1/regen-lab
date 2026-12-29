@@ -1,0 +1,51 @@
+{
+  "commit": "1ffe63a09fc8feffce37e8a938afc481a87f2b1d",
+  "seed": null,
+  "runId": "14898971-df55-4250-939b-f658a05af233",
+  "sources": {
+    "fc": {
+      "dataset": "gse292578-fc",
+      "sha256": "22e22ed5b12c7c6ed5cf76ec2aecc80e90c231984470ff94c0e4764cfdfc4c80"
+    },
+    "fg292": {
+      "dataset": "gse292578-fg292",
+      "sha256": "1ceebf0ca46e88933e15ce1174eb81db1c4138bc79c960afd54ac70e4de30d5c"
+    },
+    "fm": {
+      "dataset": "gse292578-fm",
+      "sha256": "1cff045aa9b79283f829818acb1199020518a42ac08bd255a171183d94e10452"
+    },
+    "g220": {
+      "dataset": "gse143888-g220",
+      "sha256": "56e4a2c5483a4ae0dfc86ee97abb25f8b69368670944f65e9d3ecfa582cbe4ed"
+    },
+    "g221": {
+      "dataset": "gse143888-g221",
+      "sha256": "78940f67b5adaaee18b977a1035f805f1fc8f5096e17c0c5fbc1041ad5975327"
+    },
+    "g222": {
+      "dataset": "gse143888-g222",
+      "sha256": "c84c24121da289c3f7c4bd9d80f9fb2d00349abaf2175da5b67a63b8202cb683"
+    },
+    "g223": {
+      "dataset": "gse143888-g223",
+      "sha256": "648b8a4804c66a76d5159bf5bd506a97bcfb47b75747e3932ab3ea5eb3061bb1"
+    },
+    "m220": {
+      "dataset": "gse143888-m220",
+      "sha256": "db9d1afd2c664ebcd02013be4acd2522965d0b28ea32b22b040906809488504b"
+    },
+    "m221": {
+      "dataset": "gse143888-m221",
+      "sha256": "cc83c43c7210d5477e3954989118d9c507b3ddf6058ddfcef89dfd1f9766f796"
+    },
+    "m222": {
+      "dataset": "gse143888-m222",
+      "sha256": "ce1ec10fc2be95278e2f796d8a17232e5f4a823207f1c808fe0718e2b9702929"
+    },
+    "m223": {
+      "dataset": "gse143888-m223",
+      "sha256": "32a77fbcbfef01993565e44feeadc425602e714ddc3f55ee219adf758f67c75a"
+    }
+  }
+}

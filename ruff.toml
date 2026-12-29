@@ -1,0 +1,9 @@
+line-length = 120
+target-version = "py313"
+include = ["scripts/*.py"]
+
+[lint]
+select = ["E", "F", "I", "B", "C4", "FURB", "UP", "SIM", "RUF"]
+
+[lint.isort]
+known-first-party = ["macrophages", "registry", "remodeling"]

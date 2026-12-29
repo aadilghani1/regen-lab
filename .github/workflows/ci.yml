@@ -21,7 +21,14 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
+      - uses: astral-sh/ruff-action@v3
+        with:
+          version: 0.17.8
       - run: bun install --frozen-lockfile
       - run: bun run check
+      - run: ruff check .
+      - run: python3 -B scripts/test_remodeling.py
+      - run: python3 -B scripts/test_macrophages.py
+      - run: python3 -B scripts/test_registry.py
       - run: bun run regen evidence check
       - run: bun run build:viewer
