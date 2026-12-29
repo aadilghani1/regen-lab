@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test"
+import { readFileSync } from "node:fs"
 import {
   brier,
   challengeForecasts,
@@ -10,6 +11,7 @@ import {
   replication,
   sha256,
 } from "../src/capabilities/fibula.ts"
+import { pathOf } from "../src/paths.ts"
 import { regenToolNames } from "../src/tools/claude-tools.ts"
 import { regenLabTools } from "../src/tools/mastra-tools.ts"
 import { forecastPrompt } from "../src/workflows/fibula.ts"
@@ -125,4 +127,15 @@ test("external comparisons require the frozen endpoint and a separate source", (
   ]) {
     expect(() => load(change)).toThrow()
   }
+})
+
+test("the published forecast and post hoc comparison replay without a model", () => {
+  const read = (file: string) =>
+    JSON.parse(readFileSync(pathOf("docs/experiments/fibula/" + file + ".json"), "utf8"))
+  const config = read("forecast/config")
+  expect(freezeForecasts(config.plans)).toEqual(config)
+  expect(evaluateFibula(config.plans)).toEqual(read("forecast/metrics"))
+  expect(challengeForecasts(config.plans, fibulaStudy().withheld)).toEqual(
+    read("challenge/metrics"),
+  )
 })
